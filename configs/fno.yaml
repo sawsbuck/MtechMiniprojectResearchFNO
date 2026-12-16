@@ -1,0 +1,7 @@
+width: 32
+modes: 16
+layers: 4
+predict_increment: false
+lr: 0.001
+batch_size: 64
+epochs: 100

@@ -1,0 +1,6 @@
+{
+  "name": "burgers-reliability",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt",
+  "customizations": { "vscode": { "extensions": ["ms-python.python"] } }
+}

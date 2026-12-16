@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# resumable training states (include optimizer; only needed to resume training)
+checkpoints_lib/*_last.pt
+checkpoints/*_last.pt
