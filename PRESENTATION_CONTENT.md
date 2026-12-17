@@ -31,7 +31,7 @@ Slide 2 "Adaptive rollout" (controller.py): rollout(u0, nu, policy, surrogate, s
 Facts line: 10 + 12 unit tests; frozen policy file is hash-protected; repo has all code, 5 checkpoints and results.
 
 ## S-E. Result analysis 1: Surrogate drifts under shift
-Table (final-step relative error, surrogate only): test 0.26% | shift_mild 1.77% | shift_strong 8.73%. (3.3x worse at the same shift as in the table of Review-1 hypothesis H0: error grows with distance from training range.) Ensemble mean alone: 0.12% | 0.87% | 4.67%.
+Table (final-step relative error, surrogate only): test 0.26% | shift_mild 1.77% | shift_strong 8.73%. Error grows with distance from the training viscosity range (6.8x worse on shift_mild, 33x worse on shift_strong), confirming the Review-1 hypothesis. Ensemble mean alone: 0.12% | 0.87% | 4.67%.
 Image: slides_assets/error_over_time.png
 
 ## S-F. Result analysis 2: Which signal finds bad steps?
@@ -60,7 +60,7 @@ Take-away: for this cheap 1D solver the 5-member ensemble costs as much as the s
 ## S-J. Conclusion
 - Built and tested an adaptive hybrid FNO + solver controller on 1D Burgers with calibrated, frozen thresholds.
 - Ensemble disagreement is the most reliable trigger; residual alone is weak in-distribution.
-- ~20% solver calls halve to cut error ~40% in-distribution; under viscosity shift the controller escalates to the solver.
+- About 20% solver calls cut the error by about 40% in-distribution; under viscosity shift the controller escalates to the solver.
 - Solver fraction does not equal wall-clock time for small problems.
 - Contribution: controlled comparison with equal budgets, trivial baselines and shift, not a new framework.
 
