@@ -1,0 +1,25 @@
+batch   1  solver_only              305.1 ms/case  solver frac  1.00  speedup   1.00x
+batch   1  surrogate_only            50.3 ms/case  solver frac  0.00  speedup   6.07x
+batch   1  ensemble_mean_only       260.3 ms/case  solver frac  0.00  speedup   1.17x
+batch   1  fixed                    248.9 ms/case  solver frac  1.00  speedup   1.23x
+batch   1  early                    108.7 ms/case  solver frac  0.25  speedup   2.81x
+batch   1  residual                 149.1 ms/case  solver frac  0.39  speedup   2.05x
+batch   1  r2                       271.1 ms/case  solver frac  0.91  speedup   1.13x
+batch   1  disagreement             393.3 ms/case  solver frac  0.22  speedup   0.78x
+batch   1  steepness                110.0 ms/case  solver frac  0.26  speedup   2.77x
+batch   1  combined                 348.9 ms/case  solver frac  0.26  speedup   0.87x
+batch   1  anchor                   162.4 ms/case  solver frac  0.43  speedup   1.88x
+batch  50  solver_only              136.9 ms/case  solver frac  1.00  speedup   1.00x
+batch  50  surrogate_only             6.9 ms/case  solver frac  0.00  speedup  19.74x
+batch  50  ensemble_mean_only        35.4 ms/case  solver frac  0.00  speedup   3.86x
+batch  50  fixed                    138.0 ms/case  solver frac  1.00  speedup   0.99x
+batch  50  early                     39.0 ms/case  solver frac  0.25  speedup   3.51x
+batch  50  residual                  54.4 ms/case  solver frac  0.41  speedup   2.52x
+batch  50  r2                       122.9 ms/case  solver frac  0.89  speedup   1.11x
+batch  50  disagreement              61.2 ms/case  solver frac  0.16  speedup   2.24x
+batch  50  steepness                 41.0 ms/case  solver frac  0.27  speedup   3.34x
+batch  50  combined                  66.9 ms/case  solver frac  0.21  speedup   2.05x
+batch  50  anchor                    60.2 ms/case  solver frac  0.43  speedup   2.27x
+components (ms per case): {'solver_interval': 6.156, 'one_member_forward': 0.359, 'five_member_forward': 1.683, 'residual_R1': 0.011}
+floor set-up (one-off, solver runs): 5.5s
+elapsed 211 s

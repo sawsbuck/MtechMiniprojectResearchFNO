@@ -51,28 +51,30 @@ def fig_signal_quality():
 
 
 def fig_tradeoff():
-    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharey=True)
-    ok = False
+    fig, axes = plt.subplots(1, 3, figsize=(11, 4.0), sharey=True)
+    ok = False; seen = {}
+    eps = json.load(open(f"{R}/frozen_policy.json"))["eps"] if os.path.exists(f"{R}/frozen_policy.json") else None
     for ax, sp in zip(axes, SPLITS):
         rows = read(f"{R}/eval_{sp}.csv")
         if not rows: continue
         ok = True
         for r in rows:
-            p = r["policy"]; c = COL.get(p, "#333")
-            ax.scatter(f(r["solver_fraction"]), max(f(r["final_mean"]), 1e-7), color=c, s=36, zorder=3)
-            ax.annotate(p.replace("_only", ""), (f(r["solver_fraction"]), max(f(r["final_mean"]), 1e-7)), fontsize=6.5,
-                        xytext=(3, 3), textcoords="offset points")
-        eps = json.load(open(f"{R}/frozen_policy.json"))["eps"] if os.path.exists(f"{R}/frozen_policy.json") else None
+            p = r["policy"]
+            h = ax.scatter(f(r["solver_fraction"]), max(f(r["final_mean"]), 3e-8), color=COL.get(p, "#333"), s=40, zorder=3,
+                           edgecolor="white", linewidth=0.5)
+            seen.setdefault(p, h)
         if eps: ax.axhline(eps, color="k", lw=0.7, ls="--")
-        ax.set_yscale("log"); ax.set_title(sp); ax.set_xlabel("solver fraction"); ax.set_xlim(-0.05, 1.12)
+        ax.set_yscale("log"); ax.set_title(sp); ax.set_xlabel("solver fraction"); ax.set_xlim(-0.05, 1.08)
     if not ok: plt.close(fig); return
-    axes[0].set_ylabel("final-time relative error"); fig.suptitle("Frozen policies: error against solver use (dashed = target)", y=1.02)
-    fig.tight_layout(); fig.savefig(f"{OUT}/tradeoff.png", bbox_inches="tight"); plt.close(fig)
+    axes[0].set_ylabel("final-time relative error")
+    fig.legend(seen.values(), [k.replace("_only", "") for k in seen], loc="lower center", ncol=6, fontsize=7.5, frameon=False)
+    fig.suptitle("Frozen policies: error against solver use (dashed = target; solver-only and fixed sit at the 3e-8 reference-rounding floor)", fontsize=9)
+    fig.tight_layout(rect=(0, 0.08, 1, 0.95)); fig.savefig(f"{OUT}/tradeoff.png"); plt.close(fig)
 
 
 def fig_error_over_time():
-    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharey=True)
-    ok = False
+    fig, axes = plt.subplots(1, 3, figsize=(11, 4.0), sharey=True)
+    ok = False; handles = {}
     for ax, sp in zip(axes, SPLITS):
         p = f"{R}/percase_{sp}.npz"
         if not os.path.exists(p): continue
@@ -80,29 +82,34 @@ def fig_error_over_time():
         d = np.load(p)
         for k in d.files:
             if k == "solver_only": continue
-            ax.plot(np.arange(1, d[k].shape[1] + 1), d[k].mean(0), color=COL.get(k, "#333"), lw=1.4, label=k.replace("_only", ""))
+            h, = ax.plot(np.arange(1, d[k].shape[1] + 1), d[k].mean(0), color=COL.get(k, "#333"), lw=1.4)
+            handles.setdefault(k, h)
         ax.set_yscale("log"); ax.set_title(sp); ax.set_xlabel("rollout step")
     if not ok: plt.close(fig); return
-    axes[0].set_ylabel("mean relative error"); axes[-1].legend(fontsize=6.5, frameon=False)
-    fig.tight_layout(); fig.savefig(f"{OUT}/error_over_time.png"); plt.close(fig)
+    axes[0].set_ylabel("mean relative error")
+    fig.legend(handles.values(), [k.replace("_only", "") for k in handles], loc="lower center", ncol=6, fontsize=7.5, frameon=False)
+    fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(f"{OUT}/error_over_time.png"); plt.close(fig)
 
 
 def fig_matched():
-    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharey=True)
-    ok = False
-    for ax, sp in zip(axes, SPLITS):
-        rows = read(f"{R}/matched_{sp}.csv")
-        if not rows: continue
-        ok = True
-        tgt = sorted({f(r["target_fraction"]) for r in rows})[0]
-        rs = [r for r in rows if f(r["target_fraction"]) == tgt]
-        x = np.arange(len(rs))
-        v = [f(r["final_mean"]) for r in rs]; lo = [f(r["final_mean"]) - f(r["ci_lo"]) for r in rs]; hi = [f(r["ci_hi"]) - f(r["final_mean"]) for r in rs]
-        ax.bar(x, v, yerr=[lo, hi], color=[COL.get(r["policy"], "#333") for r in rs], capsize=2)
-        ax.set_xticks(x); ax.set_xticklabels([f"{r['policy']}\n({f(r['achieved_fraction']):.2f})" for r in rs], fontsize=6.5, rotation=0)
-        ax.set_yscale("log"); ax.set_title(f"{sp}, solver fraction ~{tgt:.2f}")
-    if not ok: plt.close(fig); return
-    axes[0].set_ylabel("final-time relative error"); fig.tight_layout(); fig.savefig(f"{OUT}/matched.png"); plt.close(fig)
+    targets = sorted({f(r["target_fraction"]) for sp in SPLITS for r in (read(f"{R}/matched_{sp}.csv") or [])})
+    if not targets: return
+    fig, axes = plt.subplots(len(targets), 3, figsize=(11, 3.6 * len(targets)), sharey=True, squeeze=False)
+    for i, tgt in enumerate(targets):
+        for j, sp in enumerate(SPLITS):
+            ax = axes[i][j]
+            rows = [r for r in (read(f"{R}/matched_{sp}.csv") or []) if f(r["target_fraction"]) == tgt]
+            if not rows: ax.axis("off"); continue
+            x = np.arange(len(rows)); v = [f(r["final_mean"]) for r in rows]
+            lo = [f(r["final_mean"]) - f(r["ci_lo"]) for r in rows]; hi = [f(r["ci_hi"]) - f(r["final_mean"]) for r in rows]
+            bars = ax.bar(x, v, yerr=[lo, hi], color=[COL.get(r["policy"], "#333") for r in rows], capsize=2)
+            for bar, r in zip(bars, rows):                       # hatch policies that could not reach the target budget
+                if abs(f(r["achieved_fraction"]) - tgt) > 0.05: bar.set_hatch("//"); bar.set_alpha(0.55)
+            ax.set_xticks(x); ax.set_xticklabels([f"{r['policy']} ({f(r['achieved_fraction']):.2f})" for r in rows], fontsize=6.5, rotation=45, ha="right")
+            ax.set_yscale("log"); ax.set_title(f"{sp}, budget {tgt:.1f}")
+            if j == 0: ax.set_ylabel("final-time relative error")
+    fig.suptitle("Equal solver budget (achieved fraction in brackets; hatched = could not reach the budget, not comparable)", fontsize=9)
+    fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(f"{OUT}/matched.png"); plt.close(fig)
 
 
 def fig_timing():
