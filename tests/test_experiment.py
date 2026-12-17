@@ -121,3 +121,11 @@ def test_adapter_with_random_own_checkpoints(tmp_path):
     assert len(paths) == 5 and c0.surrogate(u, nu).shape == (3, 256)
     assert c0.ensemble(u, nu).shape == (5, 3, 256) and cm.surrogate(u, nu).shape == (3, 256)
     assert (S.disagreement(c0.ensemble(u, nu)) > 0).all()
+
+
+def test_steepness_signal_and_policy(ctx, calib):
+    out = C.rollout(calib.u[:, 0], calib.nu, P.Threshold("steepness", 1e9), fake_member(0), extra_signals=("steepness",))
+    assert np.allclose(out["signals"]["steepness"][:, 0], S.steepness(calib.u[:, 0]))
+    assert out["solver_used"].sum() == 0
+    out = C.rollout(calib.u[:, 0], calib.nu, P.Threshold("steepness", 0.0), fake_member(0))
+    assert out["solver_used"].all()

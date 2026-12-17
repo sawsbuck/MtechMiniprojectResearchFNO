@@ -7,17 +7,14 @@ steepness) show whether a signal beats a free predictor.  python signal_quality.
 import argparse, csv, os
 import numpy as np
 from scipy import stats as st
-import harness as H, policies as P
+import harness as H, policies as P, signals as S
 from stats import auroc
 
 SIGNALS = ("residual", "residual_r2", "residual_excess", "disagreement")
 BASELINES = ("base_inv_nu", "base_early_step", "base_steepness")
 
 
-def steepness(u):
-    n = u.shape[-1]
-    k = 2j * np.pi * np.arange(n // 2 + 1)
-    return np.abs(np.fft.irfft(k * np.fft.rfft(u), n)).max(-1)
+steepness = S.steepness
 
 
 def collect(ctx, data):

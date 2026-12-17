@@ -4,9 +4,9 @@ import numpy as np
 import controller as C, policies as P, signals as S
 
 TEST_SPLITS = ("test_id", "shift_mild", "shift_strong")
-SIGNAL_OF = {"residual": "residual", "r2": "residual_r2", "r3": "residual_excess", "disagreement": "disagreement"}
-KINDS = ("fixed", "residual", "r2", "r3", "disagreement", "combined", "anchor")
-COMBINED_SIGNALS = ("residual_excess", "disagreement")   # chosen from calib signal-quality results (R2 ranks bad steps backwards)
+SIGNAL_OF = {"residual": "residual", "r2": "residual_r2", "r3": "residual_excess", "disagreement": "disagreement", "steepness": "steepness"}
+KINDS = ("fixed", "residual", "r2", "disagreement", "steepness", "combined", "anchor")   # r3 exists but was dropped after calib signal-quality
+COMBINED_SIGNALS = ("residual", "disagreement")   # chosen from CALIB signal-quality only: R2 and R3 rank bad steps backwards pooled, R1 is the best residual variant
 
 
 class Data:
@@ -57,7 +57,7 @@ def quantile_table(x, n=201):
 
 def open_loop(ctx, data):
     """Surrogate-only rollout carrying every signal the policies can read."""
-    return run(ctx, data, P.SurrogateOnly(), extra=("residual", "residual_r2", "residual_excess", "residual_anchor", "disagreement"))
+    return run(ctx, data, P.SurrogateOnly(), extra=("residual", "residual_r2", "residual_excess", "residual_anchor", "disagreement", "steepness"))
 
 
 def _is_log(kind): return kind in SIGNAL_OF

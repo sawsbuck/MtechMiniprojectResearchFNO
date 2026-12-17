@@ -66,6 +66,7 @@ def rollout(u0, nu, policy, surrogate, solver=None, ensemble=None, reference=Non
                 if "residual" in needed: s["residual"] = r1
                 if "residual_r2" in needed: s["residual_r2"] = r1 / floor(nu[idx], n)
                 if "residual_excess" in needed: s["residual_excess"] = np.maximum(r1 - floor(nu[idx], n), 0.0)
+            if "steepness" in needed: s["steepness"] = S.steepness(state[idx])
             if "residual_anchor" in needed: s["residual_anchor"] = S.residual_anchor(state[idx], cand, nu[idx], dt)
             if "disagreement" in needed: s["disagreement"] = S.disagreement(ensemble(state[idx], nu[idx]))
             times["signal"] += clock() - tic

@@ -81,3 +81,10 @@ class FloorModel:
         w = np.clip((x - g[j]) / (g[j + 1] - g[j]), 0.0, 1.0)
         col = self.log_table[:, min(step, self.log_table.shape[1] - 1)]
         return np.exp((1 - w) * col[j] + w * col[j + 1])
+
+
+def steepness(u):
+    """max |du/dx| of a state (spectral). Free baseline: needs no model and no PDE residual."""
+    n = u.shape[-1]
+    k = 2j * np.pi * np.arange(n // 2 + 1)
+    return np.abs(np.fft.irfft(k * np.fft.rfft(u), n)).max(-1)
