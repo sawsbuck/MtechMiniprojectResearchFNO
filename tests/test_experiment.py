@@ -129,3 +129,13 @@ def test_steepness_signal_and_policy(ctx, calib):
     assert out["solver_used"].sum() == 0
     out = C.rollout(calib.u[:, 0], calib.nu, P.Threshold("steepness", 0.0), fake_member(0))
     assert out["solver_used"].all()
+
+
+def test_early_solver_policy_and_tuning(ctx, calib):
+    out = C.rollout(calib.u[:, 0], calib.nu, P.EarlySolver(4), fake_member(0))
+    expect = np.zeros(20, bool); expect[:4] = True
+    assert (out["solver_used"] == expect).all()
+    param, out, ok = H.tune_for_target(ctx, calib, "early", eps=1e9, calib_q=None, br=(None, None))
+    assert param == 0 and ok                                              # a loose target needs no solver at all
+    param, out, ok = H.tune_for_target(ctx, calib, "early", eps=1e-6, calib_q=None, br=(None, None))
+    assert ok and param >= 15                                             # a tight target needs most of the run

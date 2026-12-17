@@ -1,1 +1,11 @@
 leakage check passed: no initial condition is shared between splits
+fixed         param=1            solver fraction=1.000 calib p90 error=3.746e-08 (eps 2.634e-03) feasible=True
+early         param=5            solver fraction=0.250 calib p90 error=2.622e-03 (eps 2.634e-03) feasible=True
+residual      param=0.07692      solver fraction=0.438 calib p90 error=2.632e-03 (eps 2.634e-03) feasible=True
+r2            param=1.606        solver fraction=0.892 calib p90 error=2.594e-03 (eps 2.634e-03) feasible=True
+disagreement  param=0.00038964   solver fraction=0.194 calib p90 error=2.569e-03 (eps 2.634e-03) feasible=True
+steepness     param=6.4082       solver fraction=0.319 calib p90 error=2.580e-03 (eps 2.634e-03) feasible=True
+combined      param=0.53104      solver fraction=0.243 calib p90 error=2.633e-03 (eps 2.634e-03) feasible=True
+anchor        param=3.0469       solver fraction=0.474 calib p90 error=2.616e-03 (eps 2.634e-03) feasible=True
+frozen -> results/frozen_policy.json
+elapsed 923 s

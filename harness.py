@@ -5,7 +5,7 @@ import controller as C, policies as P, signals as S
 
 TEST_SPLITS = ("test_id", "shift_mild", "shift_strong")
 SIGNAL_OF = {"residual": "residual", "r2": "residual_r2", "r3": "residual_excess", "disagreement": "disagreement", "steepness": "steepness"}
-KINDS = ("fixed", "residual", "r2", "disagreement", "steepness", "combined", "anchor")   # r3 exists but was dropped after calib signal-quality
+KINDS = ("fixed", "early", "residual", "r2", "disagreement", "steepness", "combined", "anchor")   # r3 exists but was dropped after calib signal-quality
 COMBINED_SIGNALS = ("residual", "disagreement")   # chosen from CALIB signal-quality only: R2 and R3 rank bad steps backwards pooled, R1 is the best residual variant
 
 
@@ -44,6 +44,7 @@ def run(ctx, data, policy, extra=(), label=False):
 
 def make_policy(kind, param, calib_q=None, block=1, anchor_a=0.5):
     if kind == "fixed": return P.FixedInterval(int(param))
+    if kind == "early": return P.EarlySolver(int(param))
     if kind in SIGNAL_OF: return P.Threshold(SIGNAL_OF[kind], float(param), block=block)
     if kind == "combined": return P.Combined(COMBINED_SIGNALS, calib_q, float(param), block=block)
     if kind == "anchor": return P.AnchorStyle(a=anchor_a, gamma=float(param), block=block)
@@ -67,7 +68,7 @@ def bracket(kind, base, target=None):
     """Search bracket (cheap_end, heavy_end style bounds) for the knob of a policy kind.
     With target=None the bracket spans the whole signal range (used for freezing); otherwise it is
     narrowed around the open-loop firing rate (used for budget matching)."""
-    if kind == "fixed": return None, None
+    if kind in ("fixed", "early"): return None, None
     if kind == "anchor": return 0.0, 30.0
     if kind == "combined": return 0.2, 0.9995
     s = base["signals"][SIGNAL_OF[kind]].ravel()
@@ -107,6 +108,11 @@ def tune_for_target(ctx, data, kind, eps, calib_q, br, iters=8, q=0.9, **kw):
             out = run(ctx, data, make_policy("fixed", k))
             if ok(out): return k, out, True
         return 1, out, False
+    if kind == "early":
+        for m in range(0, ctx.steps + 1):
+            out = run(ctx, data, make_policy("early", m))
+            if ok(out): return m, out, True
+        return ctx.steps, out, False
     lo, hi = br
     heavy, cheap = (hi, lo) if kind == "anchor" else (lo, hi)      # heavy = most solver calls
     best_param, best_out = None, None

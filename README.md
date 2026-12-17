@@ -1,36 +1,48 @@
-# Burgers data pipeline
+# Reliability-aware adaptive correction of neural operators (1D viscous Burgers)
 
-    pip install numpy
-    python check_solver.py    # accuracy checks
-    python generate.py        # writes data/*.npz (about 5 min on 2 CPU cores)
+M.Tech Mini-Project I. When should a rollout of a Fourier Neural Operator (FNO) be trusted, and when should a
+numerical solver be called instead? We compare cheap reliability signals and trigger rules under equal solver budgets,
+in-distribution and under a viscosity shift.
 
-Setup (assumptions, change if your supervisor wants otherwise):
-- u_t + u u_x = nu u_xx, periodic on [0,1), t in [0,1]
-- zero-mean random Fourier initial conditions (8 modes, peak amplitude 0.5-1)
-- 256-point output grid, 21 snapshots (spacing 0.05)
-- solver: Fourier pseudo-spectral + ETDRK4, 1024 points, dt 5e-4
+Closest prior work: ANCHOR (Roy, Nayak, Goswami, arXiv 2512.19643) already does residual-triggered hybrid correction,
+including on 1D Burgers. This project is a controlled empirical comparison (budgets, calibration, shift, trivial
+baselines), not a new framework. Our ANCHOR-style baseline is a re-implementation from the paper's description.
 
-| split | cases | viscosity | use |
-|---|---|---|---|
-| train | 1000 | 0.01-0.03 | fit FNOs |
-| val | 100 | 0.01-0.03 | model selection |
-| calib | 200 | 0.01-0.03 | trigger thresholds only |
-| test_id | 200 | 0.01-0.03 | final test |
-| shift_mild | 200 | 0.007-0.01 | final test |
-| shift_strong | 200 | 0.004-0.006 | final test |
+## Problem
+u_t + u u_x = nu u_xx, periodic on [0,1), t in [0,1], 21 snapshots (spacing 0.05), 256 points.
+Splits (viscosity log-uniform): train 1000, val 100, calib 200, test_id 200 in nu [0.01, 0.03];
+shift_mild 200 in [0.007, 0.01]; shift_strong 200 in [0.004, 0.006].
 
-Each file holds u (cases, 21, 256), nu (cases), t (21).
-The FNO should take nu as an input.
-Correction call: solver.advance(u_n, nu, 0.05) replaces the FNO step from u_n.
+## Layout
+| File | Role |
+|---|---|
+| `solver.py`, `generate.py`, `check_solver.py` | ETDRK4 pseudo-spectral reference solver, data generation, verification (exact Cole-Hopf error ~1e-12) |
+| `model_lib.py`, `train_lib.py` | FNO from `neuraloperator` (5 seeds), training |
+| `model.py`, `train.py` | own 1D FNO (alternative backend, not used for the reported results) |
+| `signals.py` | residual R1, floor model (R2/R3), ensemble disagreement, steepness |
+| `policies.py`, `controller.py` | trigger policies and the rollout-with-correction loop |
+| `signal_quality.py` | E2: AUROC / Spearman of each signal against bad steps, with trivial baselines |
+| `calibrate.py` | Protocol B: pick each policy's setting on calib only, freeze it (hash-protected) |
+| `evaluate.py` | apply the frozen policy to test splits (refuses without a valid frozen file) |
+| `matched.py` | Protocol A: compare triggers at equal solver fraction (label-free matching) |
+| `timing.py`, `make_figures.py` | cost measurements, figures |
+| `results/` | all outputs (CSV, logs, figures, frozen policy) |
 
-## Model and training
+## Reproduce (CPU is enough; about 1.5 hours on 2 cores)
+    pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+    python -m pytest -q tests/                      # solver-independent tests, fake surrogates
+    python generate.py && python check_solver.py    # only if data/ is missing
+    python train_lib.py --seed 0   (... 1-4)        # only if checkpoints_lib/ is missing (GPU recommended, ~7 min/seed)
+    python signal_quality.py                        # E2
+    python calibrate.py                             # freeze policies on calib -> results/frozen_policy.json
+    python evaluate.py                              # frozen policies on test_id, shift_mild, shift_strong
+    python matched.py --fractions 0.2               # equal-budget comparison
+    python timing.py                                # cost
+    python make_figures.py
 
-    pip install -r requirements.txt
-    python -m pytest -q tests/        # needs data/ (about 1 minute on CPU)
-    python train.py --seed 0          # one FNO member; repeat for seeds 0-4
-    python train.py --seed 0 --frac 0.05 --epochs 4    # quick smoke test
-
-- FNO input: u(x), log(nu / 0.015) as a constant channel, and x. Output: u at the next snapshot (+0.05).
-- Settings are in configs/fno.yaml. Checkpoints go to checkpoints/ (best on validation: fno_seed<k>.pt;
-  resumable: fno_seed<k>_last.pt). Per-epoch logs go to logs/. Re-running the same command resumes.
-- Copying the previous state gives about 8.2% one-step error on val; a trained FNO must beat that.
+## Honest limitations
+- One equation, one initial-condition family, one architecture; shift is only toward lower viscosity (sharper shocks).
+- The library FNO was built with its default grid positional embedding in addition to our explicit x channel.
+- The correction does not remove error already accumulated: the solver advances the current (possibly drifted) state.
+- "Frozen" thresholds come from calib (nu in [0.01, 0.03]); no guarantee is claimed under shift.
+- R2/R3 (floor-normalised residual variants) did not help and are kept as negative results.

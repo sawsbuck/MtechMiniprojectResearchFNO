@@ -17,6 +17,9 @@ def matched_split(ctx, data, calib_q, fractions, kinds, iters=5, block=1):
             if kind == "fixed":
                 k = max(1, int(round(1 / target)))
                 out = H.run(ctx, data, P.FixedInterval(k)); param, f = k, float(out["solver_fraction"].mean())
+            elif kind == "early":
+                mm = int(round(target * ctx.steps))
+                out = H.run(ctx, data, P.EarlySolver(mm)); param, f = mm, float(out["solver_fraction"].mean())
             else:
                 param, f, out = H.match_fraction(ctx, data, kind, target, calib_q, H.bracket(kind, base, target),
                                                  iters=iters, block=block)

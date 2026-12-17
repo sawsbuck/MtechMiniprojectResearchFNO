@@ -64,3 +64,10 @@ class AnchorStyle(Policy):
         self.eta[idx] = self.a * signals["residual_anchor"] + (1 - self.a) * self.eta[idx]
         thr = self.u0max[idx] * np.exp(-self.gamma * t) * np.exp(-self.u0max[idx])
         return self.eta[idx] > thr
+
+
+class EarlySolver(Policy):
+    """Static schedule: solver for the first m steps, surrogate afterwards. Free baseline: errors are
+    largest early (fast initial transient), so this is the schedule an adaptive trigger has to beat."""
+    def __init__(self, m): self.m = m
+    def decide(self, step, t, signals, idx): return np.full(len(idx), step < self.m)
