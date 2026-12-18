@@ -5,3 +5,5 @@ pyyaml
 matplotlib
 pytest
 neuraloperator
+streamlit
+plotly

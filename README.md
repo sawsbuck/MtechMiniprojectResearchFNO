@@ -46,3 +46,8 @@ shift_mild 200 in [0.007, 0.01]; shift_strong 200 in [0.004, 0.006].
 - The correction does not remove error already accumulated: the solver advances the current (possibly drifted) state.
 - "Frozen" thresholds come from calib (nu in [0.01, 0.03]); no guarantee is claimed under shift.
 - R2/R3 (floor-normalised residual variants) did not help and are kept as negative results.
+
+## Live demo
+`pip install -r requirements.txt && streamlit run app.py` (or `sh run_demo.sh`). Pick a viscosity and a starting wave, choose the
+reliability signal and a solver budget, and play the 20-step rollout: exact answer, AI alone, and the hybrid, with solver calls in red.
+Logic is in `demo_core.py`. Hand-made starting waves are outside the training distribution, so the AI may struggle even at normal viscosity.
