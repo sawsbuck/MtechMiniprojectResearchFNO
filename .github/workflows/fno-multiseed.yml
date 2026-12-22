@@ -1,0 +1,169 @@
+name: FNO five-member evaluation
+on:
+  push:
+    branches: ['dot/fno-multiseed-753f703']
+    paths: ['.github/workflows/fno-multiseed.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fno-multiseed-753f703
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '2'
+  WANDB_MODE: disabled
+  PYTHONUNBUFFERED: '1'
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      configs: ${{ steps.configs.outputs.configs }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: '753f7038baa22908cb791743230b6927a783fc12'
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install verified CPU environment
+        run: |
+          python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu 'torch==2.7.1+cpu' neuraloperator==2.0.0 numpy==2.5.5 scipy==1.18.1 pytest pyyaml 
+      - name: Verify checkpoint compatibility and experiment tests
+        run: |
+          python - <<'PY'
+          import pathlib, torch
+          from model_lib import build
+          for p in sorted(pathlib.Path("checkpoints_lib").glob("fno_seed*.pt")):
+              ck = torch.load(p, map_location="cpu", weights_only=False)
+              result = build(ck["cfg"]).load_state_dict(ck["model"], strict=False)
+              assert not result.missing_keys and set(result.unexpected_keys) <= {"_metadata"}, (p, result)
+              print(p, "checkpoint parameters verified")
+          PY
+          python -m pytest -q tests/test_controller.py tests/test_experiment.py
+      - name: Compute one shared calibration target per pass
+        id: configs
+        run: |
+          python - <<'PY'
+          import argparse, base64, json, os
+          import run_seeds as R, harness as H
+          H.assert_no_overlap("data")
+          configs={}
+          for name, limit, iters in [("quick",20,4),("full",None,8)]:
+              cfg=dict(data="data",ckpt="checkpoints_lib",backend="lib",max_cases=limit,iters=iters,match_iters=5,fractions=[0.2,0.5])
+              eps,per=R.shared_eps(argparse.Namespace(**cfg))
+              configs[name]=dict(args=cfg,eps=eps,half_p90_per_member=per)
+          prior=json.load(open("results/frozen_policy.json"))["surrogate_only_calib_p90"]
+          reproduced=2*configs["full"]["half_p90_per_member"][0]
+          assert abs(reproduced-prior)/prior < 0.005, (prior,reproduced)
+          print("Original member-0 calibration p90:",prior,"Reproduced:",reproduced)
+          print(configs)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("configs="+base64.b64encode(json.dumps(configs).encode()).decode(),file=f)
+          PY
+  members:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [0,1,2,3,4]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 'dot/fno-multiseed-753f703'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install verified CPU environment
+        run: |
+          python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu 'torch==2.7.1+cpu' neuraloperator==2.0.0 numpy==2.5.5 scipy==1.18.1 pyyaml
+      - name: Run quick and full original per-member pipeline
+        env:
+          SEED: ${{ matrix.seed }}
+          CONFIGS: ${{ needs.prepare.outputs.configs }}
+        run: |
+          python - <<'PY'
+          import argparse, base64, json, os
+          import run_seeds as R
+          configs=json.loads(base64.b64decode(os.environ["CONFIGS"]))
+          k=int(os.environ["SEED"])
+          for name,out in [("quick","results/seeds_quick"),("full","results/seeds")]:
+              c=configs[name]
+              a=argparse.Namespace(**c["args"], force=False, out=out)
+              print("Starting",name,"member",k,"shared eps",c["eps"],flush=True)
+              R.run_member(k,c["eps"],a)
+          PY
+      - name: Preserve verified member files on experiment branch
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          set -euo pipefail
+          d="results/seeds/seed$SEED"
+          for stage in signals calibrate evaluate matched; do test -f "$d/$stage.done"; done
+          git config user.name "FNO experiment runner"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$d"
+          git commit -m "Record complete FNO member $SEED evaluation"
+          for i in $(seq 1 12); do
+            git fetch origin dot/fno-multiseed-753f703
+            git rebase FETCH_HEAD
+            if git push origin HEAD:refs/heads/dot/fno-multiseed-753f703; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+  aggregate:
+    needs: [prepare, members]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 'dot/fno-multiseed-753f703'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install numerical dependencies
+        run: python -m pip install numpy==2.5.5 scipy==1.18.1
+      - name: Aggregate and validate full results
+        env:
+          CONFIGS: ${{ needs.prepare.outputs.configs }}
+        run: |
+          python - <<'PY'
+          import base64, json, os, pathlib
+          cfg=json.loads(base64.b64decode(os.environ["CONFIGS"]))["full"]
+          assert cfg["args"]["max_cases"] is None
+          json.dump(cfg,open("results/seeds/run_config.json","w"),indent=1)
+          PY
+          python run_seeds.py --aggregate-only
+          python - <<'PY'
+          import csv, pathlib, json, math
+          import harness as H
+          root=pathlib.Path("results/seeds")
+          config=json.load(open(root/"run_config.json"))
+          cp=[f"checkpoints_lib/fno_seed{i}.pt" for i in range(5)]
+          for i in range(5):
+              d=root/f"seed{i}"
+              fz=H.load_frozen(str(d/"frozen_policy.json"),"data",cp,str(i))
+              assert fz["eps"]==config["eps"]
+              assert fz["calib_n"]==200
+              for p in list(d.glob("eval_*.csv"))+list(d.glob("matched_*.csv")):
+                  assert all(math.isfinite(float(r["final_mean"])) for r in csv.DictReader(open(p))),p
+          for tag in ["signals","calibration","eval","matched"]:
+              rows=list(csv.DictReader(open(root/f"summary_{tag}.csv")))
+              assert rows and all(int(r["n_members"])==5 for r in rows),tag
+          print("All five members and full configurations verified")
+          PY
+          printf '%s\n' 'Source commit: 753f7038baa22908cb791743230b6927a783fc12' 'Method: original run_seeds.shared_eps and run_seeds.run_member, each primary evaluated on same full splits with five-member disagreement, per-member frozen thresholds and shared target; quick pass 20 cases separate and not published.' 'Environment: Ubuntu 24.04, Python 3.12, CPU torch 2.7.1+cpu, neuraloperator 2.0.0, NumPy 2.5.5, SciPy 1.18.1. Runtime columns are machine-dependent.' 'The shared target was computed once; original member-0 calibration p90 was checked to within 0.5% relative tolerance.' > results/seeds/PROVENANCE.txt
+          sha256sum data/*.npz checkpoints_lib/*.pt >> results/seeds/PROVENANCE.txt
+      - name: Commit verified summary
+        run: |
+          git config user.name "FNO experiment runner"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/seeds
+          git commit -m "Aggregate and verify all five FNO member evaluations"
+          git push origin HEAD:refs/heads/dot/fno-multiseed-753f703
