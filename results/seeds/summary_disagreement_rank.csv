@@ -1,0 +1,7 @@
+split,target_fraction,members_matched,members_best,best_per_member
+shift_mild,0.2,5,5,0:disagreement 1:disagreement 2:disagreement 3:disagreement 4:disagreement
+shift_mild,0.5,5,5,0:disagreement 1:disagreement 2:disagreement 3:disagreement 4:disagreement
+shift_strong,0.2,5,5,0:disagreement 1:disagreement 2:disagreement 3:disagreement 4:disagreement
+shift_strong,0.5,5,5,0:disagreement 1:disagreement 2:disagreement 3:disagreement 4:disagreement
+test_id,0.2,5,5,0:disagreement 1:disagreement 2:disagreement 3:disagreement 4:disagreement
+test_id,0.5,5,4,0:combined 1:disagreement 2:disagreement 3:disagreement 4:disagreement
