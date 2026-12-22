@@ -1,0 +1,15 @@
+Source commit: 753f7038baa22908cb791743230b6927a783fc12
+Method: original run_seeds.shared_eps and run_seeds.run_member, each primary evaluated on same full splits with five-member disagreement, per-member frozen thresholds and shared target; quick pass 20 cases separate and not published.
+Environment: Ubuntu 24.04, Python 3.12, CPU torch 2.7.1+cpu, neuraloperator 2.0.0, NumPy 2.5.5, SciPy 1.18.1. Runtime columns are machine-dependent.
+The shared target was computed once; original member-0 calibration p90 was checked to within 0.5% relative tolerance.
+fe60acdad4eca22580d4b40be8e51f556943dd209f7224eb1b6a63247c8cc5db  data/calib.npz
+7ec9e4f967765acc01e4013702b1133ac876b56dc60da4b29cb4d84360bb89f6  data/shift_mild.npz
+aa8bd82899f46ad9e149970a45dc76efc5292e65d0cd4c4bc3b5a0fb319c660f  data/shift_strong.npz
+ca88bcd38f8373ac57f28408436954de1db836857a53b484df9e05a6acd998b1  data/test_id.npz
+59192279b3fd2155dc2be9c820904a5b1292d226983ccc8977f9838cc082267d  data/train.npz
+e7f6953ed45a802274bdb7f214b4db76dbeb463ccb9ae63946b366eb7278d89f  data/val.npz
+7d936d7c7a7a4818f29ec0174004aa9931a6beebb5ac7a581f36c96ba3b8769a  checkpoints_lib/fno_seed0.pt
+af1b59a108e3c031a8be078124929c5886022b7174357c3ba8dd4f34b1d43d3b  checkpoints_lib/fno_seed1.pt
+9c4e3c6636708c9c50c1c9174b2fec58264a1d88c5bdc03ab9d3c061cbcb0213  checkpoints_lib/fno_seed2.pt
+7dd3f3bccb4ee3474ffc7bed32c785b0ef9151f42f9d56b7e6ef88cb737810ab  checkpoints_lib/fno_seed3.pt
+4a1efc89fcd9900c05d8f351ba7d370e9aaada0e13ed85019b6bcd2566edbee3  checkpoints_lib/fno_seed4.pt
