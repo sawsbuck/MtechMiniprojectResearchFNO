@@ -6,7 +6,7 @@ import numpy as np
 import harness as H
 
 
-def freeze(ctx, calib, kinds=H.KINDS, eps=None, iters=8, block=1, ckpt_paths=(), data_dir="data", out_path=None):
+def freeze(ctx, calib, kinds=H.KINDS, eps=None, iters=8, block=1, ckpt_paths=(), data_dir="data", out_path=None, primary="0"):
     base = H.open_loop(ctx, calib)
     e0 = base["error"][:, -1]
     eps = float(eps) if eps else float(0.5 * np.quantile(e0, 0.9))
@@ -21,7 +21,7 @@ def freeze(ctx, calib, kinds=H.KINDS, eps=None, iters=8, block=1, ckpt_paths=(),
                          calib_solver_fraction=float(out["solver_fraction"].mean()))
         print(f"{kind:13s} param={param:<12.5g} solver fraction={pol[kind]['calib_solver_fraction']:.3f} "
               f"calib p90 error={pol[kind]['calib_p90']:.3e} (eps {eps:.3e}) feasible={ok}")
-    body = dict(eps=eps, quantile=0.9, steps=ctx.steps, calib_n=int(len(calib.nu)),
+    body = dict(primary=str(primary), eps=eps, quantile=0.9, steps=ctx.steps, calib_n=int(len(calib.nu)),
                 surrogate_only_calib_p90=float(np.quantile(e0, 0.9)), policies=pol,
                 calib_q={k: v.tolist() for k, v in calib_q.items()},
                 calib_sha256=H.file_sha256(f"{data_dir}/calib.npz"),
@@ -46,7 +46,7 @@ def main():
     ctx, ckpts = ctx_from_args(a)
     calib = H.load_split("calib", a.data, a.max_cases)
     ctx = ctx.with_floor(H.make_floor(calib))
-    freeze(ctx, calib, a.kinds, a.eps, a.iters, a.block, ckpts, a.data, os.path.join(a.out, "frozen_policy.json"))
+    freeze(ctx, calib, a.kinds, a.eps, a.iters, a.block, ckpts, a.data, os.path.join(a.out, "frozen_policy.json"), a.primary)
 
 
 if __name__ == "__main__":

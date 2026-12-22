@@ -144,7 +144,7 @@ def save_frozen(path, body):
     json.dump(dict(body, hash=body_hash(body)), open(path, "w"), indent=1)
 
 
-def load_frozen(path, data_dir="data", ckpt_paths=()):
+def load_frozen(path, data_dir="data", ckpt_paths=(), primary=None):
     """Load and verify a frozen policy. Raises SystemExit on any mismatch (FR-04)."""
     import os
     if not os.path.exists(path):
@@ -153,6 +153,9 @@ def load_frozen(path, data_dir="data", ckpt_paths=()):
     h = fz.pop("hash", None)
     if h != body_hash(fz):
         raise SystemExit("refusing to evaluate: the frozen policy file was modified after freezing")
+    frozen_for = str(fz.get("primary", "0"))        # files written before this field existed used member 0
+    if primary is not None and frozen_for != str(primary):
+        raise SystemExit(f"refusing to evaluate: policy was frozen for primary={frozen_for}, not primary={primary}")
     calib = f"{data_dir}/calib.npz"
     if os.path.exists(calib) and fz.get("calib_sha256") and file_sha256(calib) != fz["calib_sha256"]:
         raise SystemExit("refusing to evaluate: calib.npz differs from the one used for freezing")

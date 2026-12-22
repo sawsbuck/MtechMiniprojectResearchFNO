@@ -38,7 +38,7 @@ def main():
     p.add_argument("--no-mean-baseline", action="store_true")
     a = p.parse_args()
     paths = [os.path.join(a.ckpt, f"fno_seed{s}.pt") for s in range(5)]
-    frozen = H.load_frozen(a.policy, a.data, paths)            # exits here if missing or modified
+    frozen = H.load_frozen(a.policy, a.data, paths, a.primary)            # exits here if missing or modified
     ctx, _ = ctx_from_args(a)
     mean_ctx = None if a.no_mean_baseline else build_ctx(a.ckpt, a.backend, "mean")[0]
     os.makedirs(a.out, exist_ok=True)

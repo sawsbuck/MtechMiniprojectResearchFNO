@@ -34,3 +34,9 @@ signal_quality.py now reports, per split, two labels (abs = calib threshold, rel
 a pair-weighted within-step AUROC with bootstrap CIs, a new signal residual_excess (R3 = max(R1 - floor, 0)), and three
 trivial baselines (1/nu, early step, state steepness). Policy kinds now include r3, and Combined uses
 (residual_excess, disagreement). Re-run calibrate.py after this update (any earlier frozen file is obsolete).
+
+## All five members as primary (mean and spread)
+    !python run_seeds.py --max-cases 20 --iters 4     # quick pass -> results/seeds_quick
+    !python run_seeds.py                              # full -> results/seeds (re-run to resume after a disconnect)
+Each member gets its own thresholds (calib only) against one shared target. Paste back the printed tables, or the
+results/seeds/summary_*.csv files. "std" is across the 5 trained members on the SAME test cases.

@@ -44,7 +44,7 @@ def main():
     p.add_argument("--iters", type=int, default=5)
     a = p.parse_args()
     paths = [os.path.join(a.ckpt, f"fno_seed{s}.pt") for s in range(5)]
-    frozen = H.load_frozen(a.policy, a.data, paths)
+    frozen = H.load_frozen(a.policy, a.data, paths, a.primary)
     calib_q = {k: np.asarray(v) for k, v in frozen["calib_q"].items()}
     ctx, _ = ctx_from_args(a)
     os.makedirs(a.out, exist_ok=True)

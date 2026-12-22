@@ -45,7 +45,7 @@ def main():
     p.add_argument("--reps", type=int, default=3)
     a = p.parse_args()
     paths = [os.path.join(a.ckpt, f"fno_seed{s}.pt") for s in range(5)]
-    frozen = H.load_frozen(a.policy, a.data, paths)
+    frozen = H.load_frozen(a.policy, a.data, paths, a.primary)
     import torch
     ctx, _ = ctx_from_args(a)
     mean_ctx = build_ctx(a.ckpt, a.backend, "mean")[0]
