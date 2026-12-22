@@ -139,3 +139,19 @@ def test_early_solver_policy_and_tuning(ctx, calib):
     assert param == 0 and ok                                              # a loose target needs no solver at all
     param, out, ok = H.tune_for_target(ctx, calib, "early", eps=1e-6, calib_q=None, br=(None, None))
     assert ok and param >= 15                                             # a tight target needs most of the run
+
+
+def test_shared_forward_runs_members_once_per_batch():
+    from lib_adapter import shared_forward
+    calls = []
+
+    def ens(u, nu):
+        calls.append(1)
+        return np.stack([u, 3 * u])
+
+    sur, ensemble = shared_forward(ens)
+    u, nu = np.ones((2, 4)), np.ones(2)
+    assert np.allclose(sur(u, nu), 2 * u)
+    assert ensemble(u.copy(), nu.copy()).shape == (2, 2, 4) and len(calls) == 1
+    sur(2 * u, nu)
+    assert len(calls) == 2

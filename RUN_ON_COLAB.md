@@ -40,3 +40,9 @@ trivial baselines (1/nu, early step, state steepness). Policy kinds now include 
     !python run_seeds.py                              # full -> results/seeds (re-run to resume after a disconnect)
 Each member gets its own thresholds (calib only) against one shared target. Paste back the printed tables, or the
 results/seeds/summary_*.csv files. "std" is across the 5 trained members on the SAME test cases.
+
+## Ensemble mean as the candidate predictor (Phase 0 step 2)
+    !python run_mean.py                               # needs results/seeds; writes results/mean (~1.5 h on 2 CPU cores)
+`shared/` uses the five-member target; `own/` uses half of the mean's own surrogate-only calib p90.
+`compare_mean_vs_members.csv` puts the mean next to the member average (shared target).
+Mean and disagreement come from one pass through the five networks. Wall-clock was not re-timed.
