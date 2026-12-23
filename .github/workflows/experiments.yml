@@ -1,0 +1,105 @@
+name: experiments
+
+# Start a run: GitHub > Actions > experiments > Run workflow. Results are downloaded from the run page (Artifacts).
+# A push that changes this file runs the quick check only.
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: "quick = tests + small run; seeds / mean / anchor = full experiments"
+        type: choice
+        options: [quick, seeds, mean, anchor]
+        default: quick
+  push:
+    paths: [".github/workflows/experiments.yml"]
+
+permissions:
+  contents: read
+
+env:
+  EXPERIMENT: ${{ inputs.experiment || 'quick' }}
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    outputs:
+      experiment: ${{ steps.x.outputs.experiment }}
+    steps:
+      - id: x
+        run: echo "experiment=$EXPERIMENT" >> "$GITHUB_OUTPUT"
+
+  quick:
+    needs: setup
+    if: needs.setup.outputs.experiment == 'quick'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install neuraloperator==2.0.0 numpy scipy pyyaml matplotlib pytest
+      - run: python -m pytest -q tests
+      - run: python anchor_study.py --max-cases 4 --members 0 --iters 3 --match-iters 4 --out results/ci/quick
+      - uses: actions/upload-artifact@v4
+        with: {name: quick, path: results/ci/quick}
+
+  members:
+    needs: setup
+    if: needs.setup.outputs.experiment == 'seeds' || needs.setup.outputs.experiment == 'anchor'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        member: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install neuraloperator==2.0.0 numpy scipy pyyaml matplotlib pytest
+      - if: env.EXPERIMENT == 'seeds'
+        run: python -u run_seeds.py --members ${{ matrix.member }} --out results/ci/seeds
+      - if: env.EXPERIMENT == 'anchor'
+        run: python -u anchor_study.py --iters 7 --match-iters 8 --members ${{ matrix.member }} --out results/ci/anchor
+      - uses: actions/upload-artifact@v4
+        with: {name: "member-${{ matrix.member }}", path: results/ci}
+
+  combine:
+    needs: [setup, members]
+    if: needs.members.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install neuraloperator==2.0.0 numpy scipy pyyaml matplotlib pytest
+      - uses: actions/download-artifact@v4
+        with: {pattern: member-*, path: results/ci, merge-multiple: true}
+      - if: env.EXPERIMENT == 'seeds'
+        run: python run_seeds.py --aggregate-only --out results/ci/seeds
+      - if: env.EXPERIMENT == 'anchor'
+        run: python anchor_study.py --out results/ci/anchor
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ needs.setup.outputs.experiment }}-combined", path: results/ci}
+
+  mean:
+    needs: setup
+    if: needs.setup.outputs.experiment == 'mean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install neuraloperator==2.0.0 numpy scipy pyyaml matplotlib pytest
+      - run: python -u run_mean.py --out results/ci/mean
+      - uses: actions/upload-artifact@v4
+        with: {name: mean, path: results/ci/mean}

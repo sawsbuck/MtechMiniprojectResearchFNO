@@ -152,6 +152,8 @@ def main():
     p.add_argument("--eps", type=float, default=None, help="override the shared target")
     p.add_argument("--force", action="store_true")
     p.add_argument("--aggregate-only", action="store_true")
+    p.add_argument("--members", type=int, nargs="+", default=list(MEMBERS),
+                   help="run only these members (for parallel machines); combine later with --aggregate-only")
     a = p.parse_args()
     a.out = a.out or ("results/seeds_quick" if a.max_cases else "results/seeds")
     os.makedirs(a.out, exist_ok=True)
@@ -170,8 +172,10 @@ def main():
             eps = a.eps or auto
             json.dump(dict(args=cfg, eps=eps, half_p90_per_member=per), open(cfg_path, "w"), indent=1)
         print(f"shared target eps = {eps:.4e}")
-        for k in MEMBERS:
+        for k in a.members:
             run_member(k, eps, a)
+        if set(a.members) != set(MEMBERS):
+            return
     show(aggregate(a.out))
     print("\nsummaries written to", a.out)
 
