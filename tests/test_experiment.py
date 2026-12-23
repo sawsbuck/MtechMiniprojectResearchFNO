@@ -155,3 +155,27 @@ def test_shared_forward_runs_members_once_per_batch():
     assert ensemble(u.copy(), nu.copy()).shape == (2, 2, 4) and len(calls) == 1
     sur(2 * u, nu)
     assert len(calls) == 2
+
+
+def test_anchor_reset_and_scale():
+    u0 = np.full((1, 4), 1.0)
+    sig = {"residual_anchor": np.array([10.0])}
+    for reset, expect in ((True, 0.0), (False, 5.0)):
+        p = P.AnchorStyle(0.5, 0.0, 2, reset=reset)
+        p.reset(1, u0)
+        assert p.decide(0, 0.05, sig, np.array([0]))[0]
+        p.after_solver(np.array([True]))
+        assert p.eta[0] == expect
+    p = P.AnchorStyle(0.5, 0.0, 2, scale=1e6)
+    p.reset(1, u0)
+    assert not p.decide(0, 0.05, sig, np.array([0]))[0]
+
+
+def test_anchor_study_budget_matching_moves_towards_budget(monkeypatch):
+    import anchor_study as A
+    # fake rollout: solver fraction falls as the knob grows, as for a threshold or the anchor scale
+    monkeypatch.setattr(A.H, "run", lambda ctx, data, pol: {"solver_fraction": np.array([1 / (1 + pol.scale)])})
+    cfg = dict(a=0.5, knob=1.0, block=1, reset=True)
+    for budget in (0.2, 0.5):
+        _, out = A.match_budget(None, None, None, "anchor", cfg, budget, 10)
+        assert abs(out["solver_fraction"][0] - budget) < 0.05

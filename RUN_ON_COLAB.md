@@ -46,3 +46,8 @@ results/seeds/summary_*.csv files. "std" is across the 5 trained members on the 
 `shared/` uses the five-member target; `own/` uses half of the mean's own surrogate-only calib p90.
 `compare_mean_vs_members.csv` puts the mean next to the member average (shared target).
 Mean and disagreement come from one pass through the five networks. Wall-clock was not re-timed.
+
+## ANCHOR fidelity study (Phase 0 step 3)
+    !python anchor_study.py --reuse-choice 0          # needs results/seeds; writes results/anchor (about 4 h on 2 CPU cores)
+Members 0 and 1 in the committed results searched the full a/block/reset grid; members 2-4 reused member 0's choice
+(anchor_full_grid in member*.json).

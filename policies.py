@@ -46,23 +46,27 @@ class Combined(Policy):
 
 
 class AnchorStyle(Policy):
-    """Re-implementation from the paper's description (not the authors' code).
+    """Re-implementation of ANCHOR (arXiv 2512.19643v2) from the paper's text (not the authors' code).
     eta_n = a * r_n + (1 - a) * eta_(n-1) on the solution-normalised residual; fire when eta exceeds
-    u0max * exp(-gamma t) * exp(-u0max), t in physical time. Assumptions: t is physical time, the average
-    restarts from 0 when control returns from the solver, and it is not updated during a solver block."""
+    scale * u0max * exp(-gamma t) * exp(-u0max).
+    Choices where the paper is silent or ambiguous: t is physical time; eta starts at 0; it is not updated
+    during a solver block; reset=True restarts it from 0 when control returns from the solver.
+    scale = 1 is the paper's threshold; other values are our addition, used only to reach a solver budget."""
     needs = ("residual_anchor",)
 
-    def __init__(self, a, gamma, block=10): self.a, self.gamma, self.block = a, gamma, block
+    def __init__(self, a, gamma, block=10, scale=1.0, reset=True):
+        self.a, self.gamma, self.block, self.scale, self.reset_eta = a, gamma, block, scale, reset
 
     def reset(self, batch, u0):
         self.eta = np.zeros(batch)
         self.u0max = np.abs(u0).max(1)
 
-    def after_solver(self, mask): self.eta[mask] = 0.0
+    def after_solver(self, mask):
+        if self.reset_eta: self.eta[mask] = 0.0
 
     def decide(self, step, t, signals, idx):
         self.eta[idx] = self.a * signals["residual_anchor"] + (1 - self.a) * self.eta[idx]
-        thr = self.u0max[idx] * np.exp(-self.gamma * t) * np.exp(-self.u0max[idx])
+        thr = self.scale * self.u0max[idx] * np.exp(-self.gamma * t) * np.exp(-self.u0max[idx])
         return self.eta[idx] > thr
 
 
