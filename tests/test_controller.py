@@ -1,5 +1,6 @@
 import os, sys
 import numpy as np
+import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 import signals as S, policies as P, controller as C, solver
 
@@ -86,3 +87,28 @@ def test_combined_and_anchor_policies_run():
 def test_oracle_label_needs_no_policy_and_is_logged():
     out = C.rollout(REF[:, 0], NU, P.SurrogateOnly(), noisy(0.05), label_local_error=True)
     assert np.isfinite(out["signals"]["local_error"]).all() and out["times"]["label"] > 0
+
+
+def test_rollback_resolves_the_window_once_and_counts_every_solver_step():
+    calls = []
+
+    def solver_(u, nu):
+        calls.append(len(u))
+        return u + 1.0
+
+    class At(P.Policy):
+        def __init__(self, *steps): self.steps = steps
+        def decide(self, step, t, signals, idx): return np.full(len(idx), step in self.steps)
+
+    u0, nu = np.zeros((1, 4)), np.ones(1)
+    run = lambda pol, w: C.rollout(u0, nu, pol, lambda u, nu: u + 10.0, solver=solver_, steps=6, rollback=w)
+    plain = run(At(3), 0)
+    assert np.allclose(plain["traj"][0, :, 0], [0, 10, 20, 30, 31, 41, 51])
+    back = run(At(3), 2)                              # redo steps 1, 2 and 3
+    assert np.allclose(back["traj"][0, :, 0], [0, 10, 11, 12, 13, 23, 33])
+    assert back["solver_fraction"][0] == 3 / 6 and back["solver_used"].sum() == 1
+    calls.clear()
+    twice = run(At(3, 4), 2)                          # second trigger: steps 1-3 are already exact
+    assert sum(calls) == 4 and twice["solver_fraction"][0] == 4 / 6
+    with pytest.raises(ValueError):
+        C.rollout(u0, nu, P.Threshold("steepness", 1.0, block=2), lambda u, nu: u, solver=solver_, rollback=1)

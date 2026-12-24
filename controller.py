@@ -31,13 +31,18 @@ def torch_ensemble(ens, device="cpu"):
 
 
 def rollout(u0, nu, policy, surrogate, solver=None, ensemble=None, reference=None,
-            steps=20, dt=S.DT, extra_signals=(), label_local_error=False, floor=None):
+            steps=20, dt=S.DT, extra_signals=(), label_local_error=False, floor=None, rollback=0):
     """Returns dict: traj (B,steps+1,N), fired / solver_used (B,steps) bool, signals {name: (B,steps)},
     error (B,steps) if reference given, solver_fraction (B,), times {component: seconds}.
+    rollback=w: when the policy fires at step n, re-solve from the state w steps earlier up to n, so the solver
+    also replaces the steps before the trigger. Earlier states are revised in place. Steps already computed by the
+    solver from an unchanged state are not repeated. solver_fraction counts every solver step executed, / steps.
     Time components: surrogate, signal (includes ensemble), solver, label (oracle / local error, not part of cost)."""
     u0, nu = np.asarray(u0, float), np.asarray(nu, float)
     solver = solver or solver_step(dt)
     B, N = u0.shape
+    if rollback and policy.block > 1:
+        raise ValueError("rollback is defined for one-step corrections (block=1)")
     policy.reset(B, u0)
     needed = set(policy.needs) | set(extra_signals) | ({"local_error"} if label_local_error else set())
     if "disagreement" in needed and ensemble is None:
@@ -48,6 +53,8 @@ def rollout(u0, nu, policy, surrogate, solver=None, ensemble=None, reference=Non
     sig = {k: np.full((B, steps), np.nan) for k in needed}
     fired = np.zeros((B, steps), bool); used = np.zeros((B, steps), bool)
     rem = np.zeros(B, int)
+    calls = np.zeros(B, int)                  # solver steps executed, including redone ones
+    solved = np.zeros((B, steps), bool)       # traj[:, k+1] is the solver applied to the current traj[:, k]
     times = dict(surrogate=0.0, signal=0.0, solver=0.0, label=0.0)
     clock = time.perf_counter
     wall0 = clock()
@@ -77,8 +84,18 @@ def rollout(u0, nu, policy, surrogate, solver=None, ensemble=None, reference=Non
             nxt[idx] = cand
         run = forced | fire
         sidx = np.flatnonzero(run)
-        if sidx.size:
+        if sidx.size and rollback:
+            first = max(0, n - rollback)
+            start = first + np.argmin(solved[sidx, first:n + 1], axis=1)    # first step the solver has not done
+            tic = clock()
+            for k in range(first, n):
+                m = sidx[start <= k]
+                if m.size:
+                    traj[m, k + 1] = solver(traj[m, k], nu[m]); calls[m] += 1; solved[m, k] = True
+            nxt[sidx] = solver(traj[sidx, n], nu[sidx]); times["solver"] += clock() - tic
+        elif sidx.size:
             tic = clock(); nxt[sidx] = solver(state[sidx], nu[sidx]); times["solver"] += clock() - tic
+        calls[sidx] += 1; solved[sidx, n] = True
         ended = np.zeros(B, bool)
         rem[forced] -= 1
         ended |= forced & (rem == 0)
@@ -86,7 +103,7 @@ def rollout(u0, nu, policy, surrogate, solver=None, ensemble=None, reference=Non
         else: ended |= fire
         if ended.any(): policy.after_solver(ended)
         traj[:, n + 1] = nxt; fired[:, n] = fire; used[:, n] = run
-    out = dict(traj=traj, fired=fired, solver_used=used, signals=sig, solver_fraction=used.mean(1),
+    out = dict(traj=traj, fired=fired, solver_used=used, signals=sig, solver_fraction=calls / steps,
                times=times, wall=clock() - wall0)
     if reference is not None:
         ref = np.asarray(reference, float)[:, 1:steps + 1]
