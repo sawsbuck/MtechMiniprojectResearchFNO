@@ -1,5 +1,6 @@
 """1D viscous Burgers, periodic on [0,1):  u_t + (u^2/2)_x = nu * u_xx
 Fourier pseudo-spectral in space, ETDRK4 in time (Kassam & Trefethen, 2005)."""
+from functools import lru_cache
 import numpy as np
 
 N_OUT = 256     # grid seen by the neural operator
@@ -19,7 +20,7 @@ def resample(u, n):
     return np.fft.irfft(out, n) * (n / m)
 
 
-def _coefficients(nu, n, dt):
+def _coefficients_uncached(nu, n, dt):
     k = 2 * np.pi * np.arange(n // 2 + 1)
     L = -nu[:, None] * k**2                       # (batch, modes)
     r = np.exp(1j * np.pi * (np.arange(1, 33) - 0.5) / 32)
@@ -31,6 +32,18 @@ def _coefficients(nu, n, dt):
             mean((-4 - z + ez * (4 - 3 * z + z**2)) / z**3),
             mean((2 + z + ez * (z - 2)) / z**3),
             mean((-4 - 3 * z - z**2 + ez * (4 - z)) / z**3))
+
+
+@lru_cache(maxsize=4096)
+def _coefficients_one(nu, n, dt):
+    k, *rest = _coefficients_uncached(np.array([nu]), n, dt)
+    return (k, *(a[0] for a in rest))
+
+
+def _coefficients(nu, n, dt):
+    """ETDRK4 coefficients, computed once per (viscosity, grid, step) and reused."""
+    rows = [_coefficients_one(float(v), n, dt) for v in nu]
+    return (rows[0][0], *(np.stack([r[i] for r in rows]) for i in range(1, 7)))
 
 
 def advance(u, nu, T, n_fine=N_FINE, dt=DT):

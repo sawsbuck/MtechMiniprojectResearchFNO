@@ -8,6 +8,9 @@ class Policy:
     needs = ()           # signals the policy reads
 
     def reset(self, batch, u0): pass
+    def precommit(self, step, t, nu, idx):
+        """Schedules that ignore the candidate return their solver mask here, before the surrogate runs."""
+        return None
     def after_solver(self, mask): pass
     def decide(self, step, t, signals, idx): raise NotImplementedError
 
@@ -17,12 +20,14 @@ class SurrogateOnly(Policy):
 
 
 class SolverOnly(Policy):
+    def precommit(self, step, t, nu, idx): return np.ones(len(idx), bool)
     def decide(self, step, t, signals, idx): return np.ones(len(idx), bool)
 
 
 class FixedInterval(Policy):
     """Fires at steps k-1, 2k-1, ... (0-based), so k = 2 gives 10 solver steps in 20."""
     def __init__(self, k): self.k = k
+    def precommit(self, step, t, nu, idx): return self.decide(step, t, None, idx)
     def decide(self, step, t, signals, idx): return np.full(len(idx), (step + 1) % self.k == 0)
 
 
@@ -65,7 +70,8 @@ class AnchorStyle(Policy):
         if self.reset_eta: self.eta[mask] = 0.0
 
     def decide(self, step, t, signals, idx):
-        self.eta[idx] = self.a * signals["residual_anchor"] + (1 - self.a) * self.eta[idx]
+        r = signals["residual_anchor"]                  # a non-finite r must not poison the running average
+        self.eta[idx] = np.where(np.isfinite(r), self.a * r + (1 - self.a) * self.eta[idx], self.eta[idx])
         thr = self.scale * self.u0max[idx] * np.exp(-self.gamma * t) * np.exp(-self.u0max[idx])
         return self.eta[idx] > thr
 
@@ -74,4 +80,12 @@ class EarlySolver(Policy):
     """Static schedule: solver for the first m steps, surrogate afterwards. Free baseline: errors are
     largest early (fast initial transient), so this is the schedule an adaptive trigger has to beat."""
     def __init__(self, m): self.m = m
+    def precommit(self, step, t, nu, idx): return self.decide(step, t, None, idx)
     def decide(self, step, t, signals, idx): return np.full(len(idx), step < self.m)
+
+
+class Schedule(Policy):
+    """A solver mask (cases, steps) fixed before the rollout: random, viscosity-only and viscosity+time baselines."""
+    def __init__(self, mask): self.mask = np.asarray(mask, bool)
+    def precommit(self, step, t, nu, idx): return self.mask[idx, step]
+    def decide(self, step, t, signals, idx): return self.mask[idx, step]

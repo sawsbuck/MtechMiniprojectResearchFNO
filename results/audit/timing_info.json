@@ -1,0 +1,21 @@
+{
+ "info": {
+  "cpu": "x86_64",
+  "cores": 2,
+  "torch": "2.16.0+cu132",
+  "torch_threads": 2,
+  "device": "cpu",
+  "python": "3.13.18",
+  "split": "test_id",
+  "n_throughput": 50,
+  "n_latency": 5,
+  "floor_setup_s": 4.3554994229999995,
+  "floor_setup_solver_trajectories": 48
+ },
+ "components_s_per_case": {
+  "solver_interval": 0.00383202257999983,
+  "one_member_forward": 0.00032829014000014924,
+  "five_member_forward": 0.001714262400000166,
+  "residual_R1": 4.847139999810679e-06
+ }
+}

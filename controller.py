@@ -32,7 +32,9 @@ def torch_ensemble(ens, device="cpu"):
 
 def rollout(u0, nu, policy, surrogate, solver=None, ensemble=None, reference=None,
             steps=20, dt=S.DT, extra_signals=(), label_local_error=False, floor=None, rollback=0):
-    """Returns dict: traj (B,steps+1,N), fired / solver_used (B,steps) bool, signals {name: (B,steps)},
+    """A non-finite candidate or policy signal always sends that case to the solver (out["fallback"]).
+    Policies that decide without looking at the candidate (policy.precommit) skip the surrogate on solver steps.
+    Returns dict: traj (B,steps+1,N), fired / solver_used (B,steps) bool, signals {name: (B,steps)},
     error (B,steps) if reference given, solver_fraction (B,), times {component: seconds}.
     rollback=w: when the policy fires at step n, re-solve from the state w steps earlier up to n, so the solver
     also replaces the steps before the trigger. Earlier states are revised in place. Steps already computed by the
@@ -52,6 +54,7 @@ def rollout(u0, nu, policy, surrogate, solver=None, ensemble=None, reference=Non
     traj = np.empty((B, steps + 1, N)); traj[:, 0] = u0
     sig = {k: np.full((B, steps), np.nan) for k in needed}
     fired = np.zeros((B, steps), bool); used = np.zeros((B, steps), bool)
+    fallback = np.zeros((B, steps), bool)     # solver forced by a non-finite candidate or signal
     rem = np.zeros(B, int)
     calls = np.zeros(B, int)                  # solver steps executed, including redone ones
     solved = np.zeros((B, steps), bool)       # traj[:, k+1] is the solver applied to the current traj[:, k]
@@ -64,7 +67,17 @@ def rollout(u0, nu, policy, surrogate, solver=None, ensemble=None, reference=Non
         forced = rem > 0
         idx = np.flatnonzero(~forced)
         nxt = np.empty((B, N)); fire = np.zeros(B, bool)
-        if idx.size:
+        # a policy that commits before seeing the candidate needs no surrogate call on its solver steps
+        plan = None if (needed or not idx.size) else policy.precommit(n, t, nu[idx], idx)
+        if plan is not None:
+            plan = np.asarray(plan, bool); fire[idx] = plan
+            keep = idx[~plan]
+            if keep.size:
+                tic = clock(); cand = surrogate(state[keep], nu[keep]); times["surrogate"] += clock() - tic
+                nxt[keep] = cand
+                bad = ~np.isfinite(cand).all(-1)
+                fire[keep] = bad; fallback[keep, n] = bad
+        elif idx.size:
             tic = clock(); cand = surrogate(state[idx], nu[idx]); times["surrogate"] += clock() - tic
             s = {}
             tic = clock()
@@ -80,7 +93,10 @@ def rollout(u0, nu, policy, surrogate, solver=None, ensemble=None, reference=Non
             if "local_error" in needed:
                 tic = clock(); s["local_error"] = S.local_error(cand, solver(state[idx], nu[idx])); times["label"] += clock() - tic
             for k, v in s.items(): sig[k][idx, n] = v
-            fire[idx] = np.asarray(policy.decide(n, t, s, idx), bool)
+            bad = ~np.isfinite(cand).all(-1)
+            for k in policy.needs: bad |= ~np.isfinite(s[k])
+            fire[idx] = np.asarray(policy.decide(n, t, s, idx), bool) | bad
+            fallback[idx, n] = bad
             nxt[idx] = cand
         run = forced | fire
         sidx = np.flatnonzero(run)
@@ -103,7 +119,7 @@ def rollout(u0, nu, policy, surrogate, solver=None, ensemble=None, reference=Non
         else: ended |= fire
         if ended.any(): policy.after_solver(ended)
         traj[:, n + 1] = nxt; fired[:, n] = fire; used[:, n] = run
-    out = dict(traj=traj, fired=fired, solver_used=used, signals=sig, solver_fraction=calls / steps,
+    out = dict(traj=traj, fired=fired, solver_used=used, fallback=fallback, signals=sig, solver_fraction=calls / steps,
                times=times, wall=clock() - wall0)
     if reference is not None:
         ref = np.asarray(reference, float)[:, 1:steps + 1]
