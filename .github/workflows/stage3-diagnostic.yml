@@ -1,0 +1,106 @@
+name: Stage 3A frozen local-risk diagnostic
+
+on:
+  push:
+    branches: [stage3-diagnostic]
+    paths:
+      - '.github/workflows/stage3-diagnostic.yml'
+      - 'stage3_diagnostic.py'
+      - 'tests/test_stage3_diagnostic.py'
+      - 'STAGE3_DIAGNOSTIC.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '2'
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing experiment dependencies
+        run: |
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install neuraloperator==2.0.0 numpy scipy pyyaml matplotlib pytest
+      - name: Test existing and new code
+        run: python -m pytest -q tests
+      - name: Compute common calibration-only tolerance
+        run: |
+          python -u stage3_diagnostic.py --prepare
+          python -m pip freeze > stage3-environment.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3-tolerance
+          path: |
+            stage3-tolerance.json
+            stage3-environment.txt
+            STAGE3_DIAGNOSTIC.md
+  diagnose:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        primary: ['0', '1', '2', '3', '4', 'mean']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing experiment dependencies
+        run: |
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install neuraloperator==2.0.0 numpy scipy pyyaml matplotlib pytest
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage3-tolerance
+      - name: Fit on calibration, freeze, evaluate ID and shifts
+        run: python -u stage3_diagnostic.py --primary '${{ matrix.primary }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage3-primary-${{ matrix.primary }}
+          path: results/stage3_diagnostic/${{ matrix.primary }}
+          if-no-files-found: warn
+  aggregate:
+    needs: diagnose
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage3-primary-*
+          path: stage3-artifacts
+      - name: Aggregate and print diagnostic results
+        run: |
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          files = sorted(Path('stage3-artifacts').rglob('summary.json'))
+          if len(files) != 6:
+              raise RuntimeError(f'expected 6 completed primary reports; found {len(files)}')
+          rows = [r for f in files for r in json.loads(f.read_text())]
+          if {r['primary'] for r in rows} != {'0','1','2','3','4','mean'}:
+              raise RuntimeError('missing or duplicate primary reports')
+          for r in rows:
+              if r['split'] == 'shift_mild': print('MILD', json.dumps(r, allow_nan=False))
+          with open('stage3-summary.csv', 'w', newline='') as f:
+              w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+          Path('stage3-summary.json').write_text(json.dumps(rows, indent=2, allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3-combined-summary
+          path: |
+            stage3-summary.csv
+            stage3-summary.json
