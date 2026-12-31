@@ -1,0 +1,1502 @@
+{
+  "run_id": 52919453682,
+  "experiment_commit": "d28388b9d60dfce6c550b661fe9090912b7fd233",
+  "source": "FEASIBILITY JSON entries from completed GitHub Actions worker logs (not raw arrays)",
+  "worker_jobs": {
+    "strong": 163835780135,
+    "id": 163835780386,
+    "mild": 163835780473
+  },
+  "aggregate_job": 163837999819,
+  "regression_tests_passed": 62,
+  "summary": [
+    {
+      "generator": "fno",
+      "bad_prevalence": 1,
+      "bad_candidates": 4000,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 0,
+      "generator_accepted_steps": 4000,
+      "generator_accepted_bad_rate": 1,
+      "final_mean": 0.04810816408070553,
+      "final_p90": 0.07283002667399284,
+      "oracle": {
+        "best_risk_at_budget": 1,
+        "min_cost_at_target": null,
+        "joint_feasible": false,
+        "bootstrap_joint_fraction": 0,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          1,
+          1
+        ],
+        "min_cost_at_target_bootstrap_finite": 0,
+        "min_cost_at_target_ci95_conditional_finite": null
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "residual": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        }
+      },
+      "regime": "strong"
+    },
+    {
+      "generator": "solver",
+      "bad_prevalence": 1,
+      "bad_candidates": 4000,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 1,
+      "generator_accepted_steps": 0,
+      "generator_accepted_bad_rate": null,
+      "final_mean": 2.86434703486679e-8,
+      "final_p90": 3.215065316711495e-8,
+      "oracle": {
+        "best_risk_at_budget": 1,
+        "min_cost_at_target": null,
+        "joint_feasible": false,
+        "bootstrap_joint_fraction": 0,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          1,
+          1
+        ],
+        "min_cost_at_target_bootstrap_finite": 0,
+        "min_cost_at_target_ci95_conditional_finite": null
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "residual": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        }
+      },
+      "regime": "strong"
+    },
+    {
+      "generator": "periodic",
+      "bad_prevalence": 1,
+      "bad_candidates": 4000,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 0.5,
+      "generator_accepted_steps": 2000,
+      "generator_accepted_bad_rate": 1,
+      "final_mean": 0.022380099792286466,
+      "final_p90": 0.037891865655588775,
+      "oracle": {
+        "best_risk_at_budget": 1,
+        "min_cost_at_target": null,
+        "joint_feasible": false,
+        "bootstrap_joint_fraction": 0,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          1,
+          1
+        ],
+        "min_cost_at_target_bootstrap_finite": 0,
+        "min_cost_at_target_ci95_conditional_finite": null
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "residual": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        }
+      },
+      "regime": "strong"
+    },
+    {
+      "generator": "greedy_oracle",
+      "bad_prevalence": 1,
+      "bad_candidates": 4000,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 1,
+      "generator_accepted_steps": 0,
+      "generator_accepted_bad_rate": null,
+      "final_mean": 2.86434703486679e-8,
+      "final_p90": 3.215065316711495e-8,
+      "oracle": {
+        "best_risk_at_budget": 1,
+        "min_cost_at_target": null,
+        "joint_feasible": false,
+        "bootstrap_joint_fraction": 0,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          1,
+          1
+        ],
+        "min_cost_at_target_bootstrap_finite": 0,
+        "min_cost_at_target_ci95_conditional_finite": null
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "residual": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 1,
+          "cost_at_best_risk": 0,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 4000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            1,
+            1
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        }
+      },
+      "regime": "strong"
+    },
+    {
+      "generator": "fno",
+      "bad_prevalence": 0.08475,
+      "bad_candidates": 339,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 0,
+      "generator_accepted_steps": 4000,
+      "generator_accepted_bad_rate": 0.08475,
+      "final_mean": 0.0016170772222101537,
+      "final_p90": 0.0032037428049579843,
+      "oracle": {
+        "best_risk_at_budget": 0,
+        "min_cost_at_target": 0,
+        "joint_feasible": true,
+        "bootstrap_joint_fraction": 1,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          0,
+          0
+        ],
+        "min_cost_at_target_bootstrap_finite": 500,
+        "min_cost_at_target_ci95_conditional_finite": [
+          0,
+          0.0017624999999999887
+        ]
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 0,
+          "cost_at_best_risk": 0.277,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.08475,
+          "accepted_at_best_risk": 2892,
+          "accepting_cases_at_best_risk": 195,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0.0017624999999999887
+          ]
+        },
+        "residual": {
+          "best_risk_at_budget": 0.020937188434695914,
+          "cost_at_best_risk": 0.4985,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.08475,
+          "accepted_at_best_risk": 2006,
+          "accepting_cases_at_best_risk": 183,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.01227551822497848,
+            0.03547120805316284
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0.0023812499999999945
+          ]
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 0.0027803521779425394,
+          "cost_at_best_risk": 0.4605,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.08475,
+          "accepted_at_best_risk": 2158,
+          "accepting_cases_at_best_risk": 179,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.00047806618686879076,
+            0.0050931902481646755
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0.0018812499999999943
+          ]
+        },
+        "viscosity": {
+          "best_risk_at_budget": 0.044036697247706424,
+          "cost_at_best_risk": 0.455,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.08475,
+          "accepted_at_best_risk": 2180,
+          "accepting_cases_at_best_risk": 109,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.034761029411764705,
+            0.051951741861793264
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0.01
+          ]
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 0,
+          "cost_at_best_risk": 0.31775,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.08475,
+          "accepted_at_best_risk": 2729,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0.002274999999999977
+          ]
+        }
+      },
+      "regime": "id"
+    },
+    {
+      "generator": "solver",
+      "bad_prevalence": 0.07375,
+      "bad_candidates": 295,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 1,
+      "generator_accepted_steps": 0,
+      "generator_accepted_bad_rate": null,
+      "final_mean": 3.0626779755199686e-8,
+      "final_p90": 3.7327074534078855e-8,
+      "oracle": {
+        "best_risk_at_budget": 0,
+        "min_cost_at_target": 0,
+        "joint_feasible": true,
+        "bootstrap_joint_fraction": 1,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          0,
+          0
+        ],
+        "min_cost_at_target_bootstrap_finite": 500,
+        "min_cost_at_target_ci95_conditional_finite": [
+          0,
+          0
+        ]
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 0,
+          "cost_at_best_risk": 0.155,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.07375,
+          "accepted_at_best_risk": 3380,
+          "accepting_cases_at_best_risk": 199,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "residual": {
+          "best_risk_at_budget": 0.0009666505558240696,
+          "cost_at_best_risk": 0.48275,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.07375,
+          "accepted_at_best_risk": 2069,
+          "accepting_cases_at_best_risk": 180,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0.003391726506993871
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 0,
+          "cost_at_best_risk": 0.30575,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.07375,
+          "accepted_at_best_risk": 2777,
+          "accepting_cases_at_best_risk": 194,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "viscosity": {
+          "best_risk_at_budget": 0.04128440366972477,
+          "cost_at_best_risk": 0.455,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.07375,
+          "accepted_at_best_risk": 2180,
+          "accepting_cases_at_best_risk": 109,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.032658231732264134,
+            0.048347107438016526
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 0,
+          "cost_at_best_risk": 0.2655,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.07375,
+          "accepted_at_best_risk": 2938,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        }
+      },
+      "regime": "id"
+    },
+    {
+      "generator": "periodic",
+      "bad_prevalence": 0.07725,
+      "bad_candidates": 309,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 0.5,
+      "generator_accepted_steps": 2000,
+      "generator_accepted_bad_rate": 0.0935,
+      "final_mean": 0.0009891407338097958,
+      "final_p90": 0.0019183596335060954,
+      "oracle": {
+        "best_risk_at_budget": 0,
+        "min_cost_at_target": 0,
+        "joint_feasible": true,
+        "bootstrap_joint_fraction": 1,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          0,
+          0
+        ],
+        "min_cost_at_target_bootstrap_finite": 500,
+        "min_cost_at_target_ci95_conditional_finite": [
+          0,
+          0
+        ]
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 0,
+          "cost_at_best_risk": 0.2035,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.07725,
+          "accepted_at_best_risk": 3186,
+          "accepting_cases_at_best_risk": 198,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "residual": {
+          "best_risk_at_budget": 0.006989515726410384,
+          "cost_at_best_risk": 0.49925,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.07725,
+          "accepted_at_best_risk": 2003,
+          "accepting_cases_at_best_risk": 192,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.0034065785277785808,
+            0.011851425610288718
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 0,
+          "cost_at_best_risk": 0.45775,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.07725,
+          "accepted_at_best_risk": 2169,
+          "accepting_cases_at_best_risk": 194,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "viscosity": {
+          "best_risk_at_budget": 0.043119266055045874,
+          "cost_at_best_risk": 0.455,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.07725,
+          "accepted_at_best_risk": 2180,
+          "accepting_cases_at_best_risk": 109,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.03404634844218367,
+            0.050392692307692305
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 0,
+          "cost_at_best_risk": 0.2845,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.07725,
+          "accepted_at_best_risk": 2862,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        }
+      },
+      "regime": "id"
+    },
+    {
+      "generator": "greedy_oracle",
+      "bad_prevalence": 0.076,
+      "bad_candidates": 304,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 0.076,
+      "generator_accepted_steps": 3696,
+      "generator_accepted_bad_rate": 0,
+      "final_mean": 0.0009406547018579652,
+      "final_p90": 0.0017564941333402494,
+      "oracle": {
+        "best_risk_at_budget": 0,
+        "min_cost_at_target": 0,
+        "joint_feasible": true,
+        "bootstrap_joint_fraction": 1,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          0,
+          0
+        ],
+        "min_cost_at_target_bootstrap_finite": 500,
+        "min_cost_at_target_ci95_conditional_finite": [
+          0,
+          0
+        ]
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 0,
+          "cost_at_best_risk": 0.16,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.076,
+          "accepted_at_best_risk": 3360,
+          "accepting_cases_at_best_risk": 199,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "residual": {
+          "best_risk_at_budget": 0.0395,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.076,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 192,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.026343950286648102,
+            0.0572743112880052
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 0.008687258687258687,
+          "cost_at_best_risk": 0.482,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.076,
+          "accepted_at_best_risk": 2072,
+          "accepting_cases_at_best_risk": 181,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.002963343075572499,
+            0.01677004997136778
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "viscosity": {
+          "best_risk_at_budget": 0.04128440366972477,
+          "cost_at_best_risk": 0.455,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.076,
+          "accepted_at_best_risk": 2180,
+          "accepting_cases_at_best_risk": 109,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.032658231732264134,
+            0.04845031292626173
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 0,
+          "cost_at_best_risk": 0.27275,
+          "min_cost_at_target": 0,
+          "risk_at_min_cost": 0.076,
+          "accepted_at_best_risk": 2909,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": true,
+          "bootstrap_joint_fraction": 1,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0,
+            0
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0,
+            0
+          ]
+        }
+      },
+      "regime": "id"
+    },
+    {
+      "generator": "fno",
+      "bad_prevalence": 0.708,
+      "bad_candidates": 2832,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 0,
+      "generator_accepted_steps": 4000,
+      "generator_accepted_bad_rate": 0.708,
+      "final_mean": 0.008599650625991715,
+      "final_p90": 0.013999200388092515,
+      "oracle": {
+        "best_risk_at_budget": 0.416,
+        "min_cost_at_target": 0.67575,
+        "joint_feasible": false,
+        "bootstrap_joint_fraction": 0,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          0.3235,
+          0.49386249999999987
+        ],
+        "min_cost_at_target_bootstrap_finite": 500,
+        "min_cost_at_target_ci95_conditional_finite": [
+          0.62425,
+          0.7188125
+        ]
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 0.467,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.884,
+          "risk_at_min_cost": 0.09913793103448276,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 134,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.4033602251042371,
+            0.53755
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.8345,
+            0.91964375
+          ]
+        },
+        "residual": {
+          "best_risk_at_budget": 0.589,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.9415,
+          "risk_at_min_cost": 0.09829059829059829,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 192,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.5236631684157921,
+            0.6535103532201697
+          ],
+          "min_cost_at_target_bootstrap_finite": 494,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.9060750000000001,
+            0.96925
+          ]
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 0.5127309036445332,
+          "cost_at_best_risk": 0.49925,
+          "min_cost_at_target": 0.881,
+          "risk_at_min_cost": 0.09873949579831932,
+          "accepted_at_best_risk": 2003,
+          "accepting_cases_at_best_risk": 183,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.4511388170974155,
+            0.5701925173439049
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.8406875,
+            0.918
+          ]
+        },
+        "viscosity": {
+          "best_risk_at_budget": 0.5155,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 100,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.45828301886792455,
+            0.5868306572068708
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 0.57,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.93075,
+          "risk_at_min_cost": 0.09747292418772563,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.5090544144601039,
+            0.6275254531111959
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.91111875,
+            0.9533812500000001
+          ]
+        }
+      },
+      "regime": "mild"
+    },
+    {
+      "generator": "solver",
+      "bad_prevalence": 0.672,
+      "bad_candidates": 2688,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 1,
+      "generator_accepted_steps": 0,
+      "generator_accepted_bad_rate": null,
+      "final_mean": 2.9187752405511243e-8,
+      "final_p90": 3.280400087291023e-8,
+      "oracle": {
+        "best_risk_at_budget": 0.344,
+        "min_cost_at_target": 0.63575,
+        "joint_feasible": false,
+        "bootstrap_joint_fraction": 0,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          0.252975,
+          0.4248124999999999
+        ],
+        "min_cost_at_target_bootstrap_finite": 500,
+        "min_cost_at_target_ci95_conditional_finite": [
+          0.58510625,
+          0.6805374999999999
+        ]
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 0.396,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.787,
+          "risk_at_min_cost": 0.09976525821596244,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 134,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.3331728972334216,
+            0.468815592203898
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.734225,
+            0.8385
+          ]
+        },
+        "residual": {
+          "best_risk_at_budget": 0.41317365269461076,
+          "cost_at_best_risk": 0.499,
+          "min_cost_at_target": 0.8585,
+          "risk_at_min_cost": 0.0989399293286219,
+          "accepted_at_best_risk": 2004,
+          "accepting_cases_at_best_risk": 176,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.3438854041916168,
+            0.4787625
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.78710625,
+            0.91089375
+          ]
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 0.37,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.7645,
+          "risk_at_min_cost": 0.09978768577494693,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 177,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.2891875,
+            0.4457602538576406
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.69935625,
+            0.8235
+          ]
+        },
+        "viscosity": {
+          "best_risk_at_budget": 0.4505,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 100,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.3919727722772277,
+            0.52112452821711
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 0.511,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.916,
+          "risk_at_min_cost": 0.09821428571428571,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.4495131091496768,
+            0.5712625
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.89425,
+            0.93475
+          ]
+        }
+      },
+      "regime": "mild"
+    },
+    {
+      "generator": "periodic",
+      "bad_prevalence": 0.687,
+      "bad_candidates": 2748,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 0.5,
+      "generator_accepted_steps": 2000,
+      "generator_accepted_bad_rate": 0.6835,
+      "final_mean": 0.004308732510075899,
+      "final_p90": 0.007047502832034759,
+      "oracle": {
+        "best_risk_at_budget": 0.374,
+        "min_cost_at_target": 0.65225,
+        "joint_feasible": false,
+        "bootstrap_joint_fraction": 0,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          0.28147500000000003,
+          0.45578749999999996
+        ],
+        "min_cost_at_target_bootstrap_finite": 500,
+        "min_cost_at_target_ci95_conditional_finite": [
+          0.6009875,
+          0.697775
+        ]
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 0.426,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.83225,
+          "risk_at_min_cost": 0.09985096870342772,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 134,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.36506234413965083,
+            0.4982625
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.77495,
+            0.8770249999999999
+          ]
+        },
+        "residual": {
+          "best_risk_at_budget": 0.485,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.892,
+          "risk_at_min_cost": 0.09953703703703703,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 189,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.4231497814249559,
+            0.553521416083916
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.8353437499999999,
+            0.93688125
+          ]
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 0.4505,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.809,
+          "risk_at_min_cost": 0.09947643979057591,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 188,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.3838536463536463,
+            0.5166093204488778
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.75186875,
+            0.8580625
+          ]
+        },
+        "viscosity": {
+          "best_risk_at_budget": 0.476,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 100,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.416875,
+            0.5488265282950313
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 0.5345,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.92375,
+          "risk_at_min_cost": 0.09836065573770492,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.47204232851392813,
+            0.595218423019432
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.9004875,
+            0.9393812500000001
+          ]
+        }
+      },
+      "regime": "mild"
+    },
+    {
+      "generator": "greedy_oracle",
+      "bad_prevalence": 0.681,
+      "bad_candidates": 2724,
+      "total_candidates": 4000,
+      "invalid_candidates": 0,
+      "generator_solver_fraction": 0.681,
+      "generator_accepted_steps": 1276,
+      "generator_accepted_bad_rate": 0,
+      "final_mean": 0.0018836000819259222,
+      "final_p90": 0.004307882779845304,
+      "oracle": {
+        "best_risk_at_budget": 0.362,
+        "min_cost_at_target": 0.64575,
+        "joint_feasible": false,
+        "bootstrap_joint_fraction": 0,
+        "best_risk_at_budget_bootstrap_finite": 500,
+        "best_risk_at_budget_ci95_conditional_finite": [
+          0.2717375,
+          0.44033749999999994
+        ],
+        "min_cost_at_target_bootstrap_finite": 500,
+        "min_cost_at_target_ci95_conditional_finite": [
+          0.59561875,
+          0.68916875
+        ]
+      },
+      "scores": {
+        "disagreement": {
+          "best_risk_at_budget": 0.4135,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.8195,
+          "risk_at_min_cost": 0.0997229916897507,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 134,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.35172882308845577,
+            0.4839102261369315
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.75809375,
+            0.86475
+          ]
+        },
+        "residual": {
+          "best_risk_at_budget": 0.6155,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 188,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.5579695804195804,
+            0.6732988400904443
+          ],
+          "min_cost_at_target_bootstrap_finite": 204,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.9447687499999999,
+            0.97473125
+          ]
+        },
+        "residual_anchor": {
+          "best_risk_at_budget": 0.572,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.9135,
+          "risk_at_min_cost": 0.09826589595375723,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 187,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.5071135921118323,
+            0.637670061512193
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.874725,
+            0.94175
+          ]
+        },
+        "viscosity": {
+          "best_risk_at_budget": 0.466,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": null,
+          "risk_at_min_cost": null,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 100,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.4067426470588235,
+            0.5365263625877151
+          ],
+          "min_cost_at_target_bootstrap_finite": 0,
+          "min_cost_at_target_ci95_conditional_finite": null
+        },
+        "viscosity_time": {
+          "best_risk_at_budget": 0.5245,
+          "cost_at_best_risk": 0.5,
+          "min_cost_at_target": 0.92175,
+          "risk_at_min_cost": 0.09904153354632587,
+          "accepted_at_best_risk": 2000,
+          "accepting_cases_at_best_risk": 200,
+          "joint_feasible": false,
+          "bootstrap_joint_fraction": 0,
+          "best_risk_at_budget_bootstrap_finite": 500,
+          "best_risk_at_budget_ci95_conditional_finite": [
+            0.4629699300699301,
+            0.5848713830584708
+          ],
+          "min_cost_at_target_bootstrap_finite": 500,
+          "min_cost_at_target_ci95_conditional_finite": [
+            0.8987375,
+            0.9385
+          ]
+        }
+      },
+      "regime": "mild"
+    }
+  ]
+}
