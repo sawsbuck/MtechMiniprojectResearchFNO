@@ -1,0 +1,41 @@
+# Stage 3B.0 — Fixed-pool risk–cost feasibility
+
+**Protocol frozen 2026-12-31 before generating any new candidate states or inspecting their labels.**
+Project: Reliability-Aware Adaptive Correction of Neural Operators for Efficient PDE Simulation.
+Parent: `stage3-diagnostic` at `a8695bad4b96a6c7f2afe0ad80b1599996a94c0b`.
+This is exploratory development evidence; a separate untouched confirmatory stream is reserved for a later approved experiment. No model training, online adaptation or new PDE in this stage.
+
+## Motivation and previous evidence
+
+[Stage 3A run 51957525715](https://github.com/sawsbuck/MtechMiniprojectResearchFNO/actions/runs/51957525715), prepare and aggregate job logs re-read before this protocol: 53 tests passed; 0/37 mild-shift frozen-policy configurations met the joint empirical target. Ensemble mean disagreement calibrated for local risk: 0.10% solver use, 71.4214% accepted violations; legacy own trajectory-target threshold: 90.85% solver use, 1.6393% accepted violations. Those are on historical, explored splits. A finite frozen-threshold grid does not establish that any threshold is infeasible.
+
+**RQ:** Is the operating point limited by prevalence of bad predictions, by the ranking information in the score, or plausibly by calibration? How does a change in the state-generating policy affect this diagnosis?
+
+## Fixed data and predictor
+
+- Primary: the existing ensemble mean of five frozen FNOs (not five independent repetitions). Verify the original calibration and five checkpoint SHA-256 values against `stage3b0-tolerance.json`, copied from the completed Stage 3A prepare log. Use the same absolute local relative-L2 tolerance ε = 0.0011859748975344873 (defined by the pooled single-model calibration 90th percentile); no recalibration or adjustment on new data. Target risk 10%, target correction fraction 50%; report the full frontier, not only this one point.
+- 200 new trajectories in each of three independent diagnostic regimes (600 total): ID viscosity [0.010,0.030] seed 2026123101; mild [0.007,0.010] seed 2026123102 (primary); strong [0.004,0.006] seed 2026123103 (stress test). Same log-uniform viscosity, Fourier IC generator and float32 observation precision as `generate.py`, 20 steps of 0.05; no viscosity change within a trajectory. Pair state-generating policies within each regime by IC and viscosity. Compare float32 initial state hashes against all historical splits; verify seed disjointness and detect exact duplicate ICs. Save the fresh initial/reference trajectory dataset and seed metadata. These data are for diagnosis/development, not final validation.
+- Viscosity+time uses the existing per-step log-error regression fitted on the original `calib` trajectories with the ensemble mean only, without access to new labels. No other learned scores.
+
+## State populations and labels
+
+On each identical initial-condition batch, collect 20 successive current states under four distinct generators: all-FNO (invalid candidate fallback), solver-only on observed grid, periodic (solver every second step), and greedy local-label oracle (solver iff local error > ε or candidate invalid). The greedy oracle is nondeployable, not globally optimal, and evaluates every candidate with the solver. For each current state compute the five FNO predictions, ensemble mean, and the reference one-step update from exactly that same state. Save local errors, score arrays, invalid candidate mask, generator actions and final/time-resolved errors versus an independently generated fine-grid reference trajectory. Reference labels do not drive any generator except the explicit greedy oracle. Compute each candidate and numerical update once on each state. Record hypothetical generator correction use separately from offline all-step labeling and reference generation. No claim of actual runtime savings from instrumented runs.
+
+Higher score means higher presumed risk: ensemble disagreement, R1 residual, solution-normalized residual (ANCHOR-inspired, not full ANCHOR), viscosity (-log ν), viscosity+time (calibration-only model). Also compare the perfect-label oracle. No combining/fitting on fresh diagnostic labels. No thresholds learned here are considered deployable. Reject nonfinite candidates and nonfinite scores; nonfinite local labels are violations (not dropped). A zero-acceptance threshold has undefined risk.
+
+## Exact hindsight analysis
+
+For each separate generator and regime, view its candidate states as a **fixed pool**. Compute prevalence r of local violations and exact scalar-threshold frontier via acceptance score <= τ, including tied scores as indivisible groups; sweep all distinct finite values, including accept-none. No arbitrary ordering of ties; no per-case lookahead claim. Mandatory invalid candidates/scores are hypothetical solver corrections and count cost. For each threshold, retain accepted count, bad accepted count, accepting trajectory count, rejected fraction and accepted risk. Best risk at *at most* 50% rejection and minimum rejection achieving *at most* 10% risk require at least 100 accepted steps from 20 trajectories, as in Stage 3A. Compute the ideal perfect-label fixed-pool lower bound R_min(b)=max(0,r-b)/(1-b) at integer budget bN, conditional on budget covering mandatory invalid candidates. Minimum oracle correction fraction to achieve α is ceil(max(0,(B-αN)/(1-α)))/N (B=bad count; include mandatory invalid candidates); undefined if all candidates are bad or no acceptance. This ideal bound ignores the support constraint, is optimistic, and is not a sequential optimum. At 50% on the planned 4000-point pool support follows automatically from ≥2000 accepted steps, and r>55% implies infeasibility on that pool. Check numerically that no observable threshold beats the ideal oracle at the same hypothetical cost.
+
+Report exact curves, best risk/minimum cost, and descriptive 95% trajectory-cluster bootstrap percentile intervals (500 resamples, fixed seeds, paired across scores and generators in each regime). Re-sweep thresholds for each resample. Report how often the joint target is feasible over resamples; report undefined min-cost estimates and number of finite replicates explicitly, with intervals conditional on finite estimates. These quantify exploratory variation, not a risk certificate or independent validation. Display best risk achievable at or below budget; CSV includes all exact threshold operating points.
+
+## Decision, fixed before results
+
+- Oracle fails at 50% in a pool: the target is impossible for *selection on that pool*; investigate predictor/prevalence and dependence on the state generator. If this occurs across pools, prioritize predictor/target or state dynamics, not an online threshold on disagreement.
+- Oracle passes but disagreement fails: fixed scalar score ranking is insufficient for the target on that pool. If another pre-specified score works, investigate it; otherwise develop one better indicator. This does not rule out context-dependent or time-varying thresholds or different closed-loop policies.
+- Disagreement passes in fresh representative hybrid pools but prior frozen thresholds failed: calibration is a plausible bottleneck, not proven. After review, consider a separate audit-assisted closed-loop experiment and compare equally adapted cheap scores. The fixed-pool frontier is optimistic (audit cost and actual runtime excluded); passing it does not guarantee feasibility of a deployable adaptive policy.
+- Mixed results: report each pool separately, including generator trajectory accuracy; avoid pooling or claiming universal closed-loop impossibility. No online implementation until these outcomes are reviewed. The final fresh confirmatory data must be independently generated after method and success criteria are frozen.
+
+## Reproducibility
+
+`python -m pytest -q tests`; `python -u stage3_feasibility.py --regime mild` (and id, strong). GitHub Actions runs these on CPU with the previously successful PyTorch/neuraloperator versions; each regime saves exact CSVs, raw arrays, JSON summaries, diagnostic plots, manifest hashes and installed dependency versions as artifacts. The results are not edited into historical `results/` files. `main` and earlier branches remain unchanged.
