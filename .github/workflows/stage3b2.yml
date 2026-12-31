@@ -1,0 +1,151 @@
+name: Stage 3B.2 correction timing and trajectory reliability
+
+on:
+  push:
+    branches: [stage3b2-trajectory]
+    paths:
+      - '.github/workflows/stage3b2.yml'
+      - 'stage3b2.py'
+      - 'tests/test_stage3b2.py'
+      - 'research/experiments/stage3b2-*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '2'
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install same core numerical and model dependencies as Stage 3B.0
+        run: |
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install neuraloperator==2.0.0 numpy==2.6.0 scipy==1.18.1 pyyaml matplotlib pytest
+          python -m pip freeze > stage3b2-environment.txt
+      - name: Run complete old and new repository tests
+        run: |
+          set -o pipefail
+          python -m pytest -q tests | tee stage3b2-tests.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage3b2-tests
+          path: |
+            stage3b2-tests.txt
+            stage3b2-environment.txt
+          if-no-files-found: warn
+          retention-days: 90
+
+  experiment:
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        regime: [id, mild, strong]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install experiment dependencies
+        run: |
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install neuraloperator==2.0.0 numpy==2.6.0 scipy==1.18.1 pyyaml matplotlib pytest
+          python -m pip freeze > stage3b2-environment.txt
+      - name: Run frozen exploratory protocol
+        run: python -u stage3b2.py --regime '${{ matrix.regime }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage3b2-${{ matrix.regime }}
+          path: |
+            results/stage3b2/${{ matrix.regime }}
+            stage3b2-environment.txt
+            research/experiments/stage3b2-*
+          if-no-files-found: warn
+          retention-days: 90
+
+  aggregate:
+    needs: experiment
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage3b2-*
+          path: stage3b2-artifacts
+      - name: Validate and combine regime output
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json, os
+          from pathlib import Path
+          root=Path("stage3b2-artifacts")
+          manifests=list(root.rglob("manifest.json"))
+          assert len(manifests)==3
+          acc=[]; pairs=[]; counter=[]; timing=[]; seen=set(); commits=set(); regimes=set(); calibrations=set()
+          for f in manifests:
+              r=json.loads(f.read_text()); regime=r["regime"]; regimes.add(regime); commits.add(r["commit"])
+              assert len(r["hashes"])==len(set(r["hashes"]))==100 and not seen.intersection(r["hashes"])
+              seen.update(r["hashes"])
+              assert r["protocol"]=="55c9dde578fa17aa58628d7c9401c550c273ce36"
+              p=f.parent
+              assert hashlib.sha256((p/"reference.npz").read_bytes()).hexdigest()==r["reference_sha256"]
+              assert hashlib.sha256((p/"calibration.npz").read_bytes()).hexdigest()==r["calibration_file_sha256"]
+              calibrations.add(r["calibration_file_sha256"])
+              assert (p/"per_case.npz").stat().st_size>0
+              a=json.loads((p/"accuracy.json").read_text())
+              b=json.loads((p/"paired.json").read_text())
+              c=json.loads((p/"counter.json").read_text())
+              d=json.loads((p/"timing.json").read_text())
+              rt=list(csv.DictReader((p/"timing_repeats.csv").open()))
+              assert len(a)==28 and len(b)==14 and len(d)==20 and len(rt)==60
+              assert len({(x["policy"],x["k"],x["seed"]) for x in a})==28
+              assert len({(x["policy"],x["k"]) for x in b})==14
+              assert len({(x["batch"],x["policy"],x["k"]) for x in d})==20
+              assert len({(x["batch"],x["policy"],x["k"],x["rep"]) for x in rt})==60
+              assert all(x["regime"]==regime for x in a+b+[c])
+              assert all(x["n_cases"]==100 for x in a)
+              acc+=a;pairs+=b;counter.append(c);timing += [dict(regime=regime,**x) for x in d]
+          assert len(seen)==300 and len(commits)==1 and regimes=={"id","mild","strong"}
+          # Identical calibration data and checkpoint fingerprints; verify actual saved numerical contents later
+          # (ZIP serialization metadata may have different hashes across hosts even if arrays agree).
+          data={"accuracy":acc,"paired":pairs,"counter":counter,"timing":timing,"manifest_hashes":sorted(seen)}
+          Path("stage3b2-combined.json").write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
+          def write(name,items):
+              with open(name,"w",newline="") as f:
+                  w=csv.DictWriter(f,fieldnames=list(items[0]));w.writeheader();w.writerows(items)
+          write("stage3b2-timing.csv",timing)
+          write("stage3b2-accuracy.csv",[dict(regime=r["regime"],policy=r["policy"],k=r["k"],seed=r["seed"],
+              correction_fraction=r["correction_fraction"],risk_original=r["risk"][0],risk_2x=r["risk"][1],
+              mean_final=r["mean_final"],p90_final=r["p90_final"],fallback_mean=r["fallback_mean"]) for r in acc])
+          out=["# Stage 3B.2 exploratory accuracy (mild shift)",
+               "Same frozen ensemble; actual paired sequential rollouts, 100 fresh trajectories. No guarantee.",
+               "| Policy | k/20 | Correction | Original local risk | Mean final relative L2 |",
+               "|---|---:|---:|---:|---:|"]
+          for r in acc:
+              if r["regime"]!="mild" or r["seed"] is not None:continue
+              risk="undefined" if r["risk"][0] is None else f'{r["risk"][0]:.2%}'
+              out.append(f'| {r["policy"]} | {r["k"]} | {r["correction_fraction"]:.2%} | {risk} | {r["mean_final"]:.6g} |')
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write("\n".join(out)+"\n")
+          print("COMBINED",len(acc),len(pairs),len(counter),len(timing),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3b2-combined
+          path: |
+            stage3b2-combined.json
+            stage3b2-accuracy.csv
+            stage3b2-timing.csv
+          retention-days: 90
