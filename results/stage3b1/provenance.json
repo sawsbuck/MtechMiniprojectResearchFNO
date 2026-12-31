@@ -1,0 +1,20 @@
+{
+  "source_commit": "d28388b9d60dfce6c550b661fe9090912b7fd233",
+  "source_run": 52919453682,
+  "archives": {
+    "id": "71bd4a50e471fcdd268be65cfc33d6c7cb6334cad473077a1cecc8da145a5ff9",
+    "mild": "2a7625e9437bd2d15b09e98d1ee12dd305c28defca264983cbe63d605aabd0c1",
+    "strong": "564908158f606be80b0f1c82d18962f231f5b70ff950d2cc71ab1a23eb69683b"
+  },
+  "protocol": "94d0ef6994038f7bfdbd0610c018411463c83405",
+  "verified_anchor_selector_points": 72,
+  "unique_ic_hashes": 600,
+  "summary_rows": 720,
+  "grid_rows": 14400,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "frozen_tolerance": 0.0011859748975344873,
+  "timing_sha256": "98004a7bde58bb1f8ea66de24303c1944d23f25d6ed0e6a635869d3ccae844f8",
+  "timing_info_sha256": "d29675c039ece18e88fc387cfc4831361485a27625d139a9552199ca257e7bfd",
+  "frozen_config_sha256": "39e0c95e8bff8068c50ba302a0baece5281d952bb427942d736f5ebc60e46fd8"
+}

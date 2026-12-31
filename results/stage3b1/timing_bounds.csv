@@ -1,0 +1,5 @@
+source,batch,predictor,solver_cost,predictor_indicator_cost,raw_break_even
+audit_wall_standalone,1,ensemble_mean,0.15280219739999978,0.22673418939999976,-0.48384115711676334
+audit_wall_standalone,50,ensemble_mean,0.08710899355999985,0.03450025401999994,0.603941537951113
+audit_component,not recorded per component,ensemble_mean_no_extra_indicator,0.00383202257999983,0.001714262400000166,0.5526481474959779
+audit_component,not recorded per component,single_forward_plus_R1,0.00383202257999983,0.0003331372799999599,0.9130648963973551
