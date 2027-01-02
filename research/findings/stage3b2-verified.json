@@ -1,0 +1,5757 @@
+{
+  "source_commit": "4b867f4a6aac1fbceea3137e3b208653a2b0166e",
+  "source_run": 52951976274,
+  "verified": {
+    "regimes": 3,
+    "raw_policy_runs": 78,
+    "policy_summaries": 84,
+    "paired_comparisons": 42,
+    "counterfactual_branches": 6000,
+    "timing_repeats": 180,
+    "timing_summaries": 60
+  },
+  "distinct_new_ics": 300,
+  "warnings": [],
+  "regimes": {
+    "id": {
+      "artifact_sha256": "7a09d3f323a084dd78f2e039066c1e38ef5e1b89f5e8557f45eeeb6c0f5f2585",
+      "manifest": {
+        "regime": "id",
+        "commit": "4b867f4a6aac1fbceea3137e3b208653a2b0166e",
+        "protocol": "55c9dde578fa17aa58628d7c9401c550c273ce36",
+        "seed": 2026123201,
+        "n": 100,
+        "steps": 20,
+        "dt": 0.05,
+        "eps0": 0.0011859748975344873,
+        "hashes": [
+          "705b78cca0a41097c8e3d07489e69d1e690973c620a9cc5fcf99365f4b385db4",
+          "2df9b52e2744a70cafb6fb3771d721817b411581d4cb9efa26254594d55220cb",
+          "3e98188b634010c01796f42464132d1c624a70d73ac048fd58a7383ff67df05f",
+          "7d5fa0c19d5bd0e9b5a7f4ab84b724a4bbee147b0d34d07afc521423b461b610",
+          "01208581c26605c990f9df7a14e7e6df8ded3eec036fb0fcbdefefc094472c88",
+          "6adc1cc961e4cb0cdcea99bd725d7aadc69f0c862969eef0cc7bceaf22e44eec",
+          "190d840fd5bd61b5dd6b77ca5d88be381a5151feafaf1ad25ebc6d9fd798e8c6",
+          "c0f155e23700108a194c5206e3778d96b9d783fad33ae37e1fc5c455dd9f905e",
+          "87e317d3d35aada289584e05eeeca4b77cb0f9b104094f9804911db0faade75f",
+          "46df778cae14a1fd7539d458ba1da38a6d01f1b4baf368225577ed463fa2608a",
+          "8f14181de8249f87f97ffd2b0104435e2068fd7926b193ac7a9592a04a370ead",
+          "c292439d2aebb6e57411a862d7241d5addf4d54117e98e65e13b3fba692fd0f2",
+          "218594c8a43afa4a0666831eb0625c28cc81ebd6f61ca11f462801a75edfc9d4",
+          "e21bdb4616d3a28d28075aa54d0c9106b3905d73538e397bbf7f3275c3ce4a70",
+          "5ed4dfabfb6b36294d466c02b475948bced9d300a148d771f4658f1fdd1ac466",
+          "e0b9db7aae9dba3c03bac66e3d58d80decbc6bc286a477f1e67dde07c4471a6d",
+          "6e829fecd5a04bc07df345d83255679ecd739eb96db4f874d5a1619f7ddafe3a",
+          "fd2372c3fb4d079bda232161f5b66d58649e3fb4961c91e7079278f464836f4d",
+          "88826e18b4cf0cd73adcf65cfeb3f52ff461e81757ec164e5c764a894f9b45c3",
+          "06d8589a621a9ccdddf891605cc01ac2ec630ff360151b1e19948cd07dd365de",
+          "e9977356fce599a65ff1ac9efcccdff917533e81370d2d5ce09f3ba9e1f3b51d",
+          "a30919dbd5a0efe330d5c358c3c36479d8de6278c88f89cb4698fd5828fbb0a2",
+          "ea64c449b45e1efb374eec057a3da6ea5f59431376805830ecf6ac132c6a2d55",
+          "70259126d7604f6b2dc3a61400b191a3ec9a2946dbd97469e7776e522c18dcb1",
+          "ffea19db8db909cc68fe481ebf934783012d70507161bbbc8c82683e4188ecdf",
+          "d0141e8935ed7a32a7b06a909e9080ce88c4cce07df252273ed38cc2db609b49",
+          "e9096556a02a844594c5455ec2015727ac723b74a1b3c5fbeca558a01ee0f1bb",
+          "912b02e93f5a874a0b456733f46d18d3da47b677093b81a50dc072fd1408b6e1",
+          "307c3d3320d8827096fefe170eaf4608ae4316d00654cac2719115e6e4654711",
+          "72d4f884f7b252352b64f9e9f9dca8d45c57ed6fa1fa20a75c3f805b30b07dbb",
+          "e9436cdeb90abc5025e088706000d31e1c30e03e40c8a24c0c6fd46917ec4d03",
+          "f8034a15ebf69ae453f63562c73301a1a147d48f699c71ca27fcf43ed77fbcfb",
+          "c02308049566c9862e595fdf378837f8dba11a66aee6e4d8760e677730586deb",
+          "99339a2eefebbc73972ac35ce794b001511c0cb252e54387db6dfbe20a8c3ab4",
+          "2aa5187c090bea58e616cb97eb0693ef59b894308dc774b6f1faf8f6c6ae0965",
+          "c36cd7295e53284c2fe9b3e8ee94908a745a1bb421fc17f565a72646d2c4c7bf",
+          "64d55dfcc61ab67aae1c674d3c33246b2eabc5df1c6ed8f5426fa7de844bdcf0",
+          "b7182f09a0ccfdcf6925d9f1164ca7bce1620716515eb3c1a48e464e46ee2d88",
+          "ef911255f426274ca9e3ab850ce9cc125f142342d72cc28f60fb8f39e81a833b",
+          "9a0d2320b67ce256009f42c57ae03c871789ce12368c25ed6361ec848bb31ef0",
+          "3dd60e588050a0ab50a05960f4792ceba16291109197c9aa33e2bead522e076a",
+          "a759d558d6929c977f7f5d1e13d0bc6e1c171deef395ce1e4a27a3804d8c656f",
+          "f9e526f37bf06b4a0b760f389cfd4c5b801a9baee178497566c08245f76c9a99",
+          "5e99a28d798f4b4ed4b442a2f4ef21cf7f76edd36e34f68f0a4cacf374a0d694",
+          "8d29c2b61c9526a51727f05d865777f0b164700acb8ffba2062b9fc2b5bcc0e4",
+          "daa1db15adc4022c802f8f3dc63b010a12a64b5fca4330d5dc56280cc67f447b",
+          "6519048385f3ec6d7c2a712ad9be5900ebc033b43eac892a0c23c441cc439d26",
+          "21bcc0bff32704b59f40f35c825e6783b018ab3d26e21360ff83e8237cbf4337",
+          "d96760ba3e1b9ec3d8e5d24ae81ba8a4a5e3e6c70e61ddc5ad198f4979b29714",
+          "1cde0fd3aa0e2ca8c3bec99322390c53b1b704faeec300f61cd3a7f92afb13d9",
+          "a0994c51ebf34c77a3d09fc2d313d1df412c56dd4d92da9f8e7bdcbcc0909848",
+          "9c1444b1e50b2c3599500086537eb9fb326c3c17e1607021a2f0962f3f257115",
+          "862857c186ebaeb7840f2ec201ad49005fcf40fad83fe1f6809438f652f8c9c5",
+          "31bf81b48695979e0c9eb08c324e7e874bb6be39a00d9355c70786906f2f3f73",
+          "b98b8f108d949cd0f8cd82c8a6b68618d6cc6fb64c096ac86e5ac6f5474584eb",
+          "b706719aa0c62ea839aa044b7f8a30e9acf7e6dce906aa75bd4c22195824b182",
+          "037a21b5743ced4d24a0c4fb4e6f228e1a5b9b7dfad340db67d776de6111cb4e",
+          "f148c5d432efeed7474a3a25c9af0824e60c8c32d1e9a3ce9622babd743badad",
+          "fa5a7c80ebc8d3ed59770e1b43ad9cbb194e8a06467cdcca3ed70be8a7e9f971",
+          "9775435ace3a06a197ec2267190cff17b76b938637638b180501e8d53819c88d",
+          "eecfc55ecb14b79c6fedb8849e13b2f3d1873f4fa74496b061269cb106d22670",
+          "0923f5b498d4882c91fe9e3f488b4334c85e11402498dd3f2977ffb92e3fa884",
+          "56219c842bb50888e9a42f131757a916ee24ef25ed8aa44acfd54313ca2a2516",
+          "9b05dbdb000aacb7046c0d0d431ae2d3d5ef8dd466dedeb4ebb35426fbffe9fe",
+          "d87478d8d199e3ea315adad2cd6989d3d59e21a93c4068e734d23d86e04fb196",
+          "09de030683f793ab59132dc932d19789991ff863b1712cf2b9b9221b3bad73d8",
+          "36471050fd76994146f76d5dcfb3a8b6a1fbc20dc49c21b05574748b27cdd027",
+          "e9cde7f014fd146f69801e3e221ce39b25afab1708d0b92ebdd5f5013e22e6c9",
+          "3ba63cfbf819405317140bda806d903d1de3fa635c50b71adfb86362ef6dda1c",
+          "53cd64c0b6d21457706fd2698c2f6e062571cbab40f4a239f549e40a7d4501c1",
+          "35e9b451722d0caccf41a811f7084e9b65c66e55ba1fd90cea7812b60ac2faa0",
+          "3a993761eaaa9e7a62464c4be630f87de69a8471f81e0910216544a2c1a7912c",
+          "3fb2e4c00d18a64aba8fb1cc56a3b4bb6b14858de06e3d27b6024abad5e67af0",
+          "044a1932cf7d1fbfae4f339252d05b2d181e8438c5bed8fec67717dfd3beac8a",
+          "08ce555e6b69d81bbae5f1b249fb870783292fbb63ac3a9195d77e17e833d7bf",
+          "ed64830707733d5d52d47b403822fc0ea2ea482b7ad4ea4cf0a43c5193ababef",
+          "8a8c46fc1996ee29e52a69cc2f0d26b3780ff2cf8faaa4157d9947f356ca4bb6",
+          "da712694fd365e758c364f236ef3b162654a2773bcc81ef8a73921780a922f0b",
+          "d8a8c0a5c871d4b6be1f8f78500fd7e8961f3b1fef09d8e4a499432010c4367d",
+          "26813f92f4b4b91eac6939aa645caa29d077b1b900ffc41baf3c027578968a13",
+          "d03af60390101a034f0d65b93aa9c560120d0ab459f94866abb48fd34f545fa4",
+          "0a5c0bb22e6d7a2183119fccac550ec540318821d0ed999a80dd02b5320c3bc2",
+          "fcf366c83b35be9b4435fd962549138a4dbdddb99270bc4f5d6406d90427ba35",
+          "5f75ecf9fe8277f797a2e5319e520d937fd07c1d59f3810a9bcd042357c64d1f",
+          "e8cff5ac7ae85ba977152c51e9d39795d5e1bf04cff4c00baf1d3af4bd886bb5",
+          "0bc8add52050999831f6fad6734592a914b402c5dccac71bb73fdb4ccaacdfe0",
+          "d42f00404bddf2a00beb5522b7ea087f952e242d9a9e6f265efca2061caf4e90",
+          "e756ab146c5627b597faf38ae14a9f1afb2f4dfe1eac03be67c3bd79f9321ae4",
+          "4f8b63db5bf6b80187274af8ca05db9cf54fba9422a31ffff5a43350a912dd0c",
+          "8a82b9c3362ca006ce25e73492a355166ade933f72389e4e58b0ca4520af3a31",
+          "b325577a87be5f9b6f83a3e33f6d78b3ae7bec03d440cabbf4db80fdf35bd5d2",
+          "f31464bff9014e15a8919b3bcd719580fdaf6db2204284426c6a06fc28610117",
+          "9815c338707914c3672fc269207e0594cf1cea18d10d7c062d8bebe26816328f",
+          "fcf92ba9555b301b76400016bc513b51626accf04755c759d23dd1d49c10b5d6",
+          "822b51b8e1c7dd12d9883faa6eb198a583648392dba502dae2d77396f0dc9647",
+          "7347bd7454628ed2d5e58e2340e2ecee782de39601ce9cf90cee6a0f0da30541",
+          "a7c096f56edacd369e582a913a9aa14606c5d2c54af7a01b9aef4123832a1bac",
+          "1df70d41accc9ccd311d8c8c36c60634f765f31aa54645a9c79966c2f070488e",
+          "c4934e8c62cd323f1f727d86b54d4b52e5037486328dc0401f76f173e7cd66a5",
+          "a253a4397555ccd4468f2ab81cbd286c37feb4ae8c65c7af9cdef3b17a37c593"
+        ],
+        "prior_hash_file_sha256": "3bd4dab6f6fedc9d25ac121ffd653df96f16ad2a41ae1cd12863ec65d47e529d",
+        "reference_sha256": "0be0f6cc1c041d2ed0eb07220b7f9e3373ec64c66857f67412ec933f96b455b4",
+        "calibration_file_sha256": "7420be93ba5cc9468a07f3a41fd9739dbc54ec0a8a305ff667206dbabf9681d3",
+        "model_load_s": 0.019147099000001333,
+        "calibration_s": 12.692496915,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "processor": "x86_64",
+        "cores": 4,
+        "cpu_name": "AMD EPYC 9V45 96-Core Processor",
+        "python": "3.12.16",
+        "torch": "2.7.1+cpu",
+        "numpy": "2.6.0",
+        "threads": 2,
+        "calib_sha256": "fe60acdad4eca22580d4b40be8e51f556943dd209f7224eb1b6a63247c8cc5db",
+        "checkpoint_sha256": {
+          "fno_seed0.pt": "7d936d7c7a7a4818f29ec0174004aa9931a6beebb5ac7a581f36c96ba3b8769a",
+          "fno_seed1.pt": "af1b59a108e3c031a8be078124929c5886022b7174357c3ba8dd4f34b1d43d3b",
+          "fno_seed2.pt": "9c4e3c6636708c9c50c1c9174b2fec58264a1d88c5bdc03ab9d3c061cbcb0213",
+          "fno_seed3.pt": "7dd3f3bccb4ee3474ffc7bed32c785b0ef9151f42f9d56b7e6ef88cb737810ab",
+          "fno_seed4.pt": "4a1efc89fcd9900c05d8f351ba7d370e9aaada0e13ed85019b6bcd2566edbee3"
+        }
+      },
+      "accuracy": [
+        {
+          "regime": "id",
+          "policy": "fno",
+          "k": 0,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0014374125177762831,
+          "p90_final": 0.002588416817618085,
+          "mean_time_error": 0.0014990049153530394,
+          "mean_max_error": 0.002405462141670872,
+          "correction_fraction": 0.0,
+          "max_corrections": 0.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 2000.0,
+          "bad_steps": [
+            145,
+            47,
+            21
+          ],
+          "risk": [
+            0.0725,
+            0.0235,
+            0.0105
+          ],
+          "risk_ci95": [
+            [
+              0.057,
+              0.09101249999999998
+            ],
+            [
+              0.015,
+              0.0325
+            ],
+            [
+              0.0044875,
+              0.0175
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 20.0,
+          "final_ci95": [
+            0.00120204522284877,
+            0.0017029678894397275
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "solver",
+          "k": 20,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 3.077448613497866e-08,
+          "p90_final": 3.921958093135328e-08,
+          "mean_time_error": 2.8186452528866087e-08,
+          "mean_max_error": 3.29615967109838e-08,
+          "correction_fraction": 1.0,
+          "max_corrections": 20.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 0.0,
+          "bad_steps": [
+            0,
+            0,
+            0
+          ],
+          "risk": [
+            null,
+            null,
+            null
+          ],
+          "risk_ci95": [
+            null,
+            null,
+            null
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 0.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 0.0,
+          "final_ci95": [
+            2.9759243156096906e-08,
+            3.176833585246953e-08
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "periodic",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0011871264080744815,
+          "p90_final": 0.0021561674743106212,
+          "mean_time_error": 0.0012674836023461688,
+          "mean_max_error": 0.002280070372685645,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            120,
+            44,
+            18
+          ],
+          "risk": [
+            0.075,
+            0.0275,
+            0.01125
+          ],
+          "risk_ci95": [
+            [
+              0.061859375,
+              0.09189062499999999
+            ],
+            [
+              0.018125,
+              0.038125
+            ],
+            [
+              0.005,
+              0.0175
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.00098710943886736,
+            0.0014062671868878911
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "early",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0008478781814547923,
+          "p90_final": 0.0014510000562219078,
+          "mean_time_error": 0.000550652454999839,
+          "mean_max_error": 0.0009160406089498352,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            19,
+            2,
+            0
+          ],
+          "risk": [
+            0.011875,
+            0.00125,
+            0.0
+          ],
+          "risk_ci95": [
+            [
+              0.00375,
+              0.023125
+            ],
+            [
+              0.0,
+              0.003125
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0007304939225200797,
+            0.0009841301044454778
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "late",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0013086610750551485,
+          "p90_final": 0.0023593993926307186,
+          "mean_time_error": 0.0014819056967477545,
+          "mean_max_error": 0.0023936160812535615,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            145,
+            47,
+            21
+          ],
+          "risk": [
+            0.090625,
+            0.029375,
+            0.013125
+          ],
+          "risk_ci95": [
+            [
+              0.07125,
+              0.113765625
+            ],
+            [
+              0.01875,
+              0.040625
+            ],
+            [
+              0.005609375000000001,
+              0.021875
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0010882146514020721,
+            0.0015637677675217215
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 4,
+          "seed": 0,
+          "n_cases": 100,
+          "mean_final": 0.0011351678422554055,
+          "p90_final": 0.002230859031205585,
+          "mean_time_error": 0.001197260966991694,
+          "mean_max_error": 0.0020968142822984427,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            109,
+            36,
+            13
+          ],
+          "risk": [
+            0.068125,
+            0.0225,
+            0.008125
+          ],
+          "risk_ci95": [
+            [
+              0.053109375,
+              0.08625
+            ],
+            [
+              0.01375,
+              0.0325
+            ],
+            [
+              0.0025,
+              0.014375
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0009494946890228781,
+            0.001346305145564095
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 4,
+          "seed": 1,
+          "n_cases": 100,
+          "mean_final": 0.0011481476244740213,
+          "p90_final": 0.002138139546891094,
+          "mean_time_error": 0.0012139125894533268,
+          "mean_max_error": 0.0021631088299784488,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            117,
+            38,
+            16
+          ],
+          "risk": [
+            0.073125,
+            0.02375,
+            0.01
+          ],
+          "risk_ci95": [
+            [
+              0.0575,
+              0.09251562499999999
+            ],
+            [
+              0.015,
+              0.033125
+            ],
+            [
+              0.00375,
+              0.0175
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0009626666981526221,
+            0.0013700428524389392
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 4,
+          "seed": 2,
+          "n_cases": 100,
+          "mean_final": 0.0011519214725347563,
+          "p90_final": 0.0021067533541223277,
+          "mean_time_error": 0.001191744463057856,
+          "mean_max_error": 0.0020847566228472335,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            107,
+            35,
+            17
+          ],
+          "risk": [
+            0.066875,
+            0.021875,
+            0.010625
+          ],
+          "risk_ci95": [
+            [
+              0.050625,
+              0.085015625
+            ],
+            [
+              0.01375,
+              0.031875
+            ],
+            [
+              0.004375,
+              0.0175
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0009437566811822496,
+            0.0013814095139565636
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 4,
+          "seed": 3,
+          "n_cases": 100,
+          "mean_final": 0.0011919049072906356,
+          "p90_final": 0.002271204652266124,
+          "mean_time_error": 0.001239317963254529,
+          "mean_max_error": 0.002127612862688086,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            114,
+            36,
+            15
+          ],
+          "risk": [
+            0.07125,
+            0.0225,
+            0.009375
+          ],
+          "risk_ci95": [
+            [
+              0.054375,
+              0.09125
+            ],
+            [
+              0.014375,
+              0.03125
+            ],
+            [
+              0.003109375000000001,
+              0.016890624999999986
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0009887548159932986,
+            0.0014316873890043024
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 4,
+          "seed": 4,
+          "n_cases": 100,
+          "mean_final": 0.0011608641632158316,
+          "p90_final": 0.002125869835022938,
+          "mean_time_error": 0.0012167097352935455,
+          "mean_max_error": 0.002141944516118625,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            110,
+            37,
+            15
+          ],
+          "risk": [
+            0.06875,
+            0.023125,
+            0.009375
+          ],
+          "risk_ci95": [
+            [
+              0.0525,
+              0.0875
+            ],
+            [
+              0.014375,
+              0.033125
+            ],
+            [
+              0.00375,
+              0.01625
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0009549884394082629,
+            0.0013823781599900898
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.00115760120195413,
+          "p90_final": 0.0020805962462420806,
+          "mean_time_error": 0.0012117891436101902,
+          "mean_max_error": 0.002122847422786167,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            111.39999999999993,
+            36.4,
+            15.200000000000001
+          ],
+          "risk": [
+            0.06962499999999996,
+            0.02275,
+            0.009500000000000001
+          ],
+          "risk_ci95": [
+            [
+              0.05462187500000001,
+              0.08775937500000001
+            ],
+            [
+              0.014621875,
+              0.0315
+            ],
+            [
+              0.00375,
+              0.016
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0009628960545295478,
+            0.0013826588599893752
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "viscosity_time",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0008478781814547923,
+          "p90_final": 0.0014510000562219078,
+          "mean_time_error": 0.000550652454999839,
+          "mean_max_error": 0.0009160406089498352,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            19,
+            2,
+            0
+          ],
+          "risk": [
+            0.011875,
+            0.00125,
+            0.0
+          ],
+          "risk_ci95": [
+            [
+              0.00375,
+              0.023125
+            ],
+            [
+              0.0,
+              0.003125
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0007304939225200797,
+            0.0009841301044454778
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "disagreement",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0010175683447266315,
+          "p90_final": 0.0016517204682145585,
+          "mean_time_error": 0.0010005009716246398,
+          "mean_max_error": 0.0016331559200998425,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            84,
+            16,
+            2
+          ],
+          "risk": [
+            0.0525,
+            0.01,
+            0.00125
+          ],
+          "risk_ci95": [
+            [
+              0.040609375,
+              0.06625
+            ],
+            [
+              0.005625,
+              0.015
+            ],
+            [
+              0.0,
+              0.003125
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 18.56,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0008847172414140132,
+            0.001172291219130569
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "residual_anchor",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0011174900178891605,
+          "p90_final": 0.0021200258996782162,
+          "mean_time_error": 0.001198658724010087,
+          "mean_max_error": 0.0018936983889570583,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            120,
+            35,
+            10
+          ],
+          "risk": [
+            0.075,
+            0.021875,
+            0.00625
+          ],
+          "risk_ci95": [
+            [
+              0.058125,
+              0.095625
+            ],
+            [
+              0.01375,
+              0.03125
+            ],
+            [
+              0.002484375000000001,
+              0.01125
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 18.45,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0009613659002885016,
+            0.0013065443730294138
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "local_label",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0010891858716694806,
+          "p90_final": 0.002143131730822128,
+          "mean_time_error": 0.001073002072333433,
+          "mean_max_error": 0.001652340975307556,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            75,
+            15,
+            0
+          ],
+          "risk": [
+            0.046875,
+            0.009375,
+            0.0
+          ],
+          "risk_ci95": [
+            [
+              0.036859375,
+              0.059375
+            ],
+            [
+              0.005625,
+              0.01375
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 18.52,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 13.09,
+          "offline_only_solver_steps": 2.91,
+          "final_ci95": [
+            0.000943209819098439,
+            0.0012425940629708628
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "periodic",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0008312593192016055,
+          "p90_final": 0.0015606291188025856,
+          "mean_time_error": 0.0009461107383716594,
+          "mean_max_error": 0.0021362780179969903,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            85,
+            34,
+            15
+          ],
+          "risk": [
+            0.085,
+            0.034,
+            0.015
+          ],
+          "risk_ci95": [
+            [
+              0.07,
+              0.102
+            ],
+            [
+              0.023,
+              0.045
+            ],
+            [
+              0.008,
+              0.023
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0006852643909260335,
+            0.0009997181792543335
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "early",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0005383187686644358,
+          "p90_final": 0.0009582465857131112,
+          "mean_time_error": 0.00018771402219257754,
+          "mean_max_error": 0.0005441572767998096,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            0,
+            0,
+            0
+          ],
+          "risk": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "risk_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0004597825196073612,
+            0.0006316335592421018
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "late",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0011696309531036354,
+          "p90_final": 0.0021778153141430805,
+          "mean_time_error": 0.0014111036381079473,
+          "mean_max_error": 0.0023715416617532143,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            145,
+            47,
+            21
+          ],
+          "risk": [
+            0.145,
+            0.047,
+            0.021
+          ],
+          "risk_ci95": [
+            [
+              0.114,
+              0.18202499999999996
+            ],
+            [
+              0.03,
+              0.065
+            ],
+            [
+              0.008975,
+              0.035
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0009652746066585648,
+            0.0014031060014859614
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 10,
+          "seed": 0,
+          "n_cases": 100,
+          "mean_final": 0.0007789044751646265,
+          "p90_final": 0.0015600141524625293,
+          "mean_time_error": 0.0008477357290504721,
+          "mean_max_error": 0.0017521071786191266,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            77,
+            24,
+            8
+          ],
+          "risk": [
+            0.077,
+            0.024,
+            0.008
+          ],
+          "risk_ci95": [
+            [
+              0.059,
+              0.09802499999999999
+            ],
+            [
+              0.014,
+              0.034
+            ],
+            [
+              0.003,
+              0.014024999999999977
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0006268059654246056,
+            0.0009597377939000622
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 10,
+          "seed": 1,
+          "n_cases": 100,
+          "mean_final": 0.0007881354705122423,
+          "p90_final": 0.0014573687095371212,
+          "mean_time_error": 0.0008482891175528109,
+          "mean_max_error": 0.0017874499937402901,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            77,
+            30,
+            13
+          ],
+          "risk": [
+            0.077,
+            0.03,
+            0.013
+          ],
+          "risk_ci95": [
+            [
+              0.056,
+              0.09902499999999999
+            ],
+            [
+              0.017,
+              0.044
+            ],
+            [
+              0.004,
+              0.023
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0006405679060016344,
+            0.0009609372322842459
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 10,
+          "seed": 2,
+          "n_cases": 100,
+          "mean_final": 0.0007551324531558068,
+          "p90_final": 0.0013283146740386868,
+          "mean_time_error": 0.0007925178208668005,
+          "mean_max_error": 0.0016885616743680053,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            66,
+            23,
+            12
+          ],
+          "risk": [
+            0.066,
+            0.023,
+            0.012
+          ],
+          "risk_ci95": [
+            [
+              0.047975000000000004,
+              0.08502499999999999
+            ],
+            [
+              0.013,
+              0.034
+            ],
+            [
+              0.005,
+              0.021
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.00060613641273272,
+            0.0009358997219038091
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 10,
+          "seed": 3,
+          "n_cases": 100,
+          "mean_final": 0.0007559001258283952,
+          "p90_final": 0.0014928394986432783,
+          "mean_time_error": 0.0007722328122270936,
+          "mean_max_error": 0.0015465232473818723,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            64,
+            18,
+            6
+          ],
+          "risk": [
+            0.064,
+            0.018,
+            0.006
+          ],
+          "risk_ci95": [
+            [
+              0.048,
+              0.083
+            ],
+            [
+              0.01,
+              0.028
+            ],
+            [
+              0.001,
+              0.011
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0006293101590844327,
+            0.0008996060898732445
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 10,
+          "seed": 4,
+          "n_cases": 100,
+          "mean_final": 0.0007799881119294833,
+          "p90_final": 0.0012402352023062537,
+          "mean_time_error": 0.0008224401400149365,
+          "mean_max_error": 0.0016434856039000895,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            60,
+            21,
+            8
+          ],
+          "risk": [
+            0.06,
+            0.021,
+            0.008
+          ],
+          "risk_ci95": [
+            [
+              0.043,
+              0.082
+            ],
+            [
+              0.012,
+              0.031
+            ],
+            [
+              0.002,
+              0.015
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0006270025363540214,
+            0.0009612810693300327
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "random",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0007716121273181109,
+          "p90_final": 0.0013575497838572953,
+          "mean_time_error": 0.0008166431239424227,
+          "mean_max_error": 0.0016836255396018764,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            68.79999999999998,
+            23.200000000000003,
+            9.399999999999999
+          ],
+          "risk": [
+            0.06879999999999999,
+            0.023200000000000002,
+            0.009399999999999999
+          ],
+          "risk_ci95": [
+            [
+              0.053795,
+              0.0858
+            ],
+            [
+              0.014995,
+              0.032605
+            ],
+            [
+              0.003395,
+              0.016
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.000629618941323305,
+            0.0009393896600107891
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "viscosity_time",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0005383187686644358,
+          "p90_final": 0.0009582465857131112,
+          "mean_time_error": 0.00018771402219257754,
+          "mean_max_error": 0.0005441572767998096,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            0,
+            0,
+            0
+          ],
+          "risk": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "risk_ci95": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0004597825196073612,
+            0.0006316335592421018
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "disagreement",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0006286814950793411,
+          "p90_final": 0.001089371388821843,
+          "mean_time_error": 0.0005114860441814473,
+          "mean_max_error": 0.0009754314763852158,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            22,
+            1,
+            0
+          ],
+          "risk": [
+            0.022,
+            0.001,
+            0.0
+          ],
+          "risk_ci95": [
+            [
+              0.014,
+              0.03
+            ],
+            [
+              0.0,
+              0.003
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 17.26,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0005438656657285126,
+            0.0007220500797530178
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "residual_anchor",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0007263569418949953,
+          "p90_final": 0.0013394384396695626,
+          "mean_time_error": 0.0007856050743947432,
+          "mean_max_error": 0.0013122536444979279,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            63,
+            12,
+            2
+          ],
+          "risk": [
+            0.063,
+            0.012,
+            0.002
+          ],
+          "risk_ci95": [
+            [
+              0.045975,
+              0.084
+            ],
+            [
+              0.006,
+              0.019
+            ],
+            [
+              0.0,
+              0.005
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 15.53,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0006256988376526813,
+            0.0008400270509996097
+          ]
+        },
+        {
+          "regime": "id",
+          "policy": "local_label",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0006532200812964741,
+          "p90_final": 0.0010955502128251191,
+          "mean_time_error": 0.0005598797137175268,
+          "mean_max_error": 0.0010064072892294682,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            23,
+            0,
+            0
+          ],
+          "risk": [
+            0.023,
+            0.0,
+            0.0
+          ],
+          "risk_ci95": [
+            [
+              0.015,
+              0.032
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "joint_10_50": true,
+          "predictor_steps": 17.23,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 7.15,
+          "offline_only_solver_steps": 2.85,
+          "final_ci95": [
+            0.00056839658405596,
+            0.0007554427697057023
+          ]
+        }
+      ],
+      "paired": [
+        {
+          "regime": "id",
+          "k": 4,
+          "policy": "early",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.00033924822661968927,
+          "ci95": [
+            -0.0004808250073053672,
+            -0.00020741411919515652
+          ],
+          "win_fraction": 0.67,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 4,
+          "policy": "late",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.00012153466698066698,
+          "ci95": [
+            8.488079889508565e-05,
+            0.00016655498852809515
+          ],
+          "win_fraction": 0.23,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 4,
+          "policy": "random",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -2.952520612035149e-05,
+          "ci95": [
+            -5.909162056996146e-05,
+            -3.841758706383029e-06
+          ],
+          "win_fraction": 0.57,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 4,
+          "policy": "viscosity_time",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.00033924822661968927,
+          "ci95": [
+            -0.0004808250073053672,
+            -0.00020741411919515652
+          ],
+          "win_fraction": 0.67,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 4,
+          "policy": "disagreement",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.00016955806334785002,
+          "ci95": [
+            -0.00029504190164062106,
+            -5.915368071916539e-05
+          ],
+          "win_fraction": 0.51,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 4,
+          "policy": "residual_anchor",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -6.963639018532098e-05,
+          "ci95": [
+            -0.00017698166091459084,
+            1.8388469449240404e-05
+          ],
+          "win_fraction": 0.42,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 4,
+          "policy": "local_label",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -9.79405364050011e-05,
+          "ci95": [
+            -0.00021917149745569965,
+            5.093609427771875e-06
+          ],
+          "win_fraction": 0.37,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 10,
+          "policy": "early",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.00029294055053716956,
+          "ci95": [
+            -0.0004355179702948414,
+            -0.00016830885778900285
+          ],
+          "win_fraction": 0.64,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 10,
+          "policy": "late",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.00033837163390202984,
+          "ci95": [
+            0.000263833569963509,
+            0.00042414095341189423
+          ],
+          "win_fraction": 0.17,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 10,
+          "policy": "random",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -5.9647191883494615e-05,
+          "ci95": [
+            -0.00010150124926166016,
+            -2.272158913078682e-05
+          ],
+          "win_fraction": 0.58,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 10,
+          "policy": "viscosity_time",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.00029294055053716956,
+          "ci95": [
+            -0.0004355179702948414,
+            -0.00016830885778900285
+          ],
+          "win_fraction": 0.64,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 10,
+          "policy": "disagreement",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.00020257782412226436,
+          "ci95": [
+            -0.00034727087442718333,
+            -7.741614144856956e-05
+          ],
+          "win_fraction": 0.51,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "id",
+          "k": 10,
+          "policy": "residual_anchor",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.00010490237730661009,
+          "ci95": [
+            -0.00021916436698266763,
+            -4.421317558527547e-06
+          ],
+          "win_fraction": 0.49,
+          "tie_fraction": 0.01
+        },
+        {
+          "regime": "id",
+          "k": 10,
+          "policy": "local_label",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.00017803923790513112,
+          "ci95": [
+            -0.0003124316532432818,
+            -6.489038909399477e-05
+          ],
+          "win_fraction": 0.51,
+          "tie_fraction": 0.0
+        }
+      ],
+      "counter": {
+        "regime": "id",
+        "valid_cases": 100,
+        "excluded_cases": 0,
+        "defined_spearman": 100,
+        "spearman_mean": 0.3361503759398496,
+        "spearman_ci95": [
+          0.2326451127819549,
+          0.4484635338345864
+        ],
+        "harmful_fraction": 0.1245,
+        "harmful_fraction_ci95": [
+          0.095975,
+          0.1565
+        ],
+        "mean_benefit_by_step": [
+          0.0002739113449841556,
+          0.00017217829591588022,
+          0.00012942501419854025,
+          9.865355878297014e-05,
+          7.772003011419482e-05,
+          6.458684663717724e-05,
+          5.584920093700565e-05,
+          4.9089823988738776e-05,
+          4.3447833229064365e-05,
+          3.88092603575133e-05,
+          3.5268565331363776e-05,
+          3.288465594012472e-05,
+          3.161807735634777e-05,
+          3.130742384526422e-05,
+          3.177143963808534e-05,
+          3.27862680408443e-05,
+          3.4180600455971865e-05,
+          3.588777562829604e-05,
+          3.808064404203875e-05,
+          4.0148984286256324e-05
+        ],
+        "biggest_local_mean_benefit": 0.0002747182507856927,
+        "best_hindsight_mean_benefit": 0.0003412106051554948,
+        "regret_mean": 6.649235436980214e-05,
+        "regret_ci95": [
+          4.3757775369616394e-05,
+          9.288392447061157e-05
+        ],
+        "exact_best_fraction": 0.49
+      },
+      "timing": [
+        {
+          "batch": 1,
+          "policy": "fno",
+          "k": 0,
+          "median_s_per_case": 0.09968691779999972,
+          "speedup": 1.4290603656320486,
+          "correction_fraction": 0.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "solver",
+          "k": 20,
+          "median_s_per_case": 0.14245862319999958,
+          "speedup": 1.0,
+          "correction_fraction": 1.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "periodic",
+          "k": 4,
+          "median_s_per_case": 0.11129665710000154,
+          "speedup": 1.279990135480876,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "viscosity_time",
+          "k": 4,
+          "median_s_per_case": 0.10947312650000356,
+          "speedup": 1.301311360646989,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "disagreement",
+          "k": 4,
+          "median_s_per_case": 0.1239609809000001,
+          "speedup": 1.149221490227813,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "residual_anchor",
+          "k": 4,
+          "median_s_per_case": 0.12430289019999918,
+          "speedup": 1.1460604252305673,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "periodic",
+          "k": 10,
+          "median_s_per_case": 0.12332908909999958,
+          "speedup": 1.155109668283442,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "viscosity_time",
+          "k": 10,
+          "median_s_per_case": 0.12272606939999946,
+          "speedup": 1.1607853481861794,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "disagreement",
+          "k": 10,
+          "median_s_per_case": 0.1661433294999995,
+          "speedup": 0.8574441335004064,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "residual_anchor",
+          "k": 10,
+          "median_s_per_case": 0.15275614290000022,
+          "speedup": 0.9325885067238063,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "fno",
+          "k": 0,
+          "median_s_per_case": 0.011571822199999814,
+          "speedup": 3.1289549004650743,
+          "correction_fraction": 0.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "solver",
+          "k": 20,
+          "median_s_per_case": 0.03620770977999996,
+          "speedup": 1.0,
+          "correction_fraction": 1.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "periodic",
+          "k": 4,
+          "median_s_per_case": 0.016924786220000668,
+          "speedup": 2.139330406266043,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "viscosity_time",
+          "k": 4,
+          "median_s_per_case": 0.01651033699999971,
+          "speedup": 2.1930327515422974,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "disagreement",
+          "k": 4,
+          "median_s_per_case": 0.02043492571999991,
+          "speedup": 1.7718542399477886,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "residual_anchor",
+          "k": 4,
+          "median_s_per_case": 0.020658706839999468,
+          "speedup": 1.752660999569172,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "periodic",
+          "k": 10,
+          "median_s_per_case": 0.02484730356,
+          "speedup": 1.4572088151363158,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "viscosity_time",
+          "k": 10,
+          "median_s_per_case": 0.024332970799999885,
+          "speedup": 1.4880102424649329,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "disagreement",
+          "k": 10,
+          "median_s_per_case": 0.029400229379999702,
+          "speedup": 1.2315451458562847,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "residual_anchor",
+          "k": 10,
+          "median_s_per_case": 0.02939955513999962,
+          "speedup": 1.231573389718999,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        }
+      ]
+    },
+    "mild": {
+      "artifact_sha256": "cfe85c163fae5812e328ed9b1ae24e512b481ff31dcc2e64a4b3414a09815bef",
+      "manifest": {
+        "regime": "mild",
+        "commit": "4b867f4a6aac1fbceea3137e3b208653a2b0166e",
+        "protocol": "55c9dde578fa17aa58628d7c9401c550c273ce36",
+        "seed": 2026123202,
+        "n": 100,
+        "steps": 20,
+        "dt": 0.05,
+        "eps0": 0.0011859748975344873,
+        "hashes": [
+          "38a6a672537934a1033bd9093749e1fa70d55ea77d3bcbb35f327be0961fc342",
+          "488002e66e03b24cfc5b53aae1cc28fecd34ef5dbceafa1b2b1a7228ccf99562",
+          "17f5e59c5b646d73d60d6b00d6ad4a77ab3e87083b95b7acea4a9c49f6a83841",
+          "a7a14f977ed1996ceab9eda816695f00928adad8fd61ed9344059a7ea5910047",
+          "cf38dd8589b4da155401d9870cf397bb9aac6a7997fb7c7c33fb64274dfff8d0",
+          "0254da0069f5c6b99933c192ea7b224e8b49bc42374a5691b3a89b4123c01416",
+          "42801317a2ad6dd3765231f8b7046b8014db061fffe64ac8c29e639f3708e515",
+          "694bbc97146816cc5697a04b2ca957d34e8c5a125514c0f1df0a674ffd8d64a8",
+          "3dc32874a693eeedadd107aca35fe0775e55b2565b47cef8aebb52bb2eab8a3f",
+          "a28be777c7593719ad306232e102ebd406fe6f810b23049828188eb282639961",
+          "9da75b2a9f832628fb47d5469f4b4c950cbf7ddbf715eb0dbca389d4bb22210e",
+          "971a55eb77f24470c24b3d61f54bbedf14b5af2bf9b123ef3c4501c92904f910",
+          "b2be37b35237fc400efd1789f46556a61733c716c1a7613f3debbb696dba7e5e",
+          "f657e85c594916349379a7ddd0c83d4d9ccc2e0bb1ec934a6c71fda0aeb33a53",
+          "8617f7c6b421e77a83f91d667a59f34c96af701f47b00d750d2b4e997e7045ff",
+          "f598daec6ca4f04e794754ceb850caacfba535b33ef411c4d8c0e26df97a982d",
+          "c6f7534e62fb18cf63844f3c62a59df4692bfc35d11e3c886b5d7f360f3698e8",
+          "bf6c19222af3192bb3ed6820b91a828a10c6ebabeabf0f9ac7f75fecaa8ad6c4",
+          "36d505bf50ef46c6dbb37fe629adad8b406cca5dec917adc57eb9f9a5eedc03b",
+          "a23b0e8a7cfacde3f7a3cb3672fb11b09b4ef5a83aa1b3d93da0cb89f97b95a1",
+          "05e72378c5847885e6a302f0319a5399131cc0266d170cb87cfc77a85ffe9b5c",
+          "ee95f85c6e6266db8234ccf3150849fb96178dfbe6cdf3832fa5597e47a4d1e6",
+          "bbfea3e8e06cc61707a73734343d260467f57a5396373893cd65152e5e06712e",
+          "8390b0844580eaa6df923b559b1d470f00595ac7fc2b67e7be3aa9328877a9a6",
+          "8af313d4ef0bacf63a05b410cf4a6dae849e12dbfeea91cb692d5a325f1c1b62",
+          "5a5764a535d097f54e425dccc52c2fdc018c021a6f568b1c2398e6a58729eb72",
+          "4aafa1d407befec70127bf82d14339d703ffd96d98d6a39b237dccf5e243243e",
+          "fec80cd799ef37d3e3b412dd69f7e33918fe28af0d44fc35cad13a1930edeec8",
+          "01297717a059d282613608c76ff6a271caea32c79c1ced8a15f3b96fa4628c81",
+          "75c4f2d1d79bf951ef94395957dd08f718806a5076b4c9709df34e95c18f2a90",
+          "8bae8936c856d81c46474dbbefff5d134cbd98edfcff17b8fb601874acc0fcf8",
+          "82b19597f6373705089408b715d4d549a587ea0f274defad79205556bbb5ea78",
+          "bda4eb8b8bb18ab09df9d127517074b77688f9fa6d49b7597c2774a0bb94a71c",
+          "0c8e9f461af099b8f5502324dad0499584b47ff6c632af6a7db454a4dc7350a9",
+          "5163513b5e7ba620a1d6a796697958d4e4d7e53009d4f21fe3141e3fc632073e",
+          "dcba95dafe92b8d93c1a3e4174c7dd47f4f96ba06b23e4e3ffea962dcec3bc38",
+          "6da8fd24a9e7cf00a8e471b45a1104f127c69b27a6d1c481f69665e3df68a3ed",
+          "356aef326b147230125ba68f1b892eb39fd55caf7b4d5d9de38abffa13a32c6c",
+          "25094808ae10594f12513eb06a0ca59411ccbe74443ac98fdf6ef9b147fc1e4d",
+          "96d225fc23938b2b785cdeb3b196f37cbfaadb68f8052248a95a3028c11cd20b",
+          "7375b0ce252b1c0f83ac683ba788e0150df34150ed938dde10fea400f29e8fcb",
+          "02609a354c81432d8e4bac64adf1d1303853fa9d62d234c54ef3df3ec503b5c1",
+          "e1c9e28840d2c67e497f2b12bfaafbe87556d116046491a9556ce3155dd67aa2",
+          "404da59fcd7adc7c50079a9f2bfe4cb8cab8b18b4851c83c95d5247dfc356aed",
+          "7471eb5d4f3414bd684d465127a439823e4016e1a85ff9a3fe71591c5c72bade",
+          "fb39c98bf2c62b725a68323a020213a9664d4d840384d315e483ad916441587e",
+          "8010f2ad5e326d353d2ebc04716e5a54423e4af8758e19d25ccd2be780fc5bf7",
+          "4f72b1f1f3afbbca8256e7c95386a336fdce91de46caa1404252fc9dbac3a153",
+          "130efa1358a1d4f695c2f08c7b243e2cb8d1b132ec09a302eb9c4a9368e2917e",
+          "2dfe46eef0039e006622e6026333fff2af6366ba45d4dbad0258ecee331c3a90",
+          "3ac8ce6edda5e44d1bd0db59eb244c54a675c6108784c73c2863769a7733a166",
+          "f9567165955ed6cba5eea6a614e48b0e20c9fc79aa46cf0ab0c192139af1ca47",
+          "dbec8ac70e50da0ae39c13bc52dff1283bca308bd0385e373c7dc4eb0046af05",
+          "076e32b340342b073ad6f2d17678e52847b68f7df3be413d4b9e35c04c7322f6",
+          "7861008a740200893f94bb12441614cf3b8f7a0dd8bffa18fde5408127847848",
+          "befbb917d42f1227a871cfc65977c2c7cea0fe048b8340a3a3b5fa2116b52ee0",
+          "5a6003341979a417982ceb8fda65a5d918d772e30701303f9d1015672f0ebfb5",
+          "2655c06fe0a7183ea5c9c75ec1ca56587b974bdb9b739867fa624263f5e4169e",
+          "1b9e142ffcebadd30df15ab2c69d2deb2668d40fe0eb569379891f6cb7c894df",
+          "48a775413a98ff6d14c2c29e71080d69d171e563037587bed49c2d26bf90394b",
+          "deb91a25268616ebcb1bf1f0fc28946d8a348cd655e330a2887e1f2dba535263",
+          "80e3f83522c4f99a1ada2d2c75b43dc5f714cf263feaab789c82f3f5113385db",
+          "689682f13b64e209c949043fd391e57698c9c88010b03c5c64d6b5720319c9c6",
+          "6ab455ca1fd5bcb80caacee4de7af5197f548ff851cd5c411f133423e7254f67",
+          "da7c2d5e4a8db295763f2fba96a5ca961728d304c9e8707767cce03de7fd9c36",
+          "4bc4312e107940232f3a2d8868f49e479ca883207dc1512b7a18686b4055a2a1",
+          "d57ae508858621ae773a76a164c0fe5bc3cdfdf62152af10800fa26b04f28f6c",
+          "e8d922bb6421e1795f90020114e135de1a987309a1037ad15ba1ab45e4122e4e",
+          "879084aecd9a50c8e50ad69551871d9e5455c4ad4db9dfd6eb4efbe33d26cae1",
+          "a46ac152e0514d228cb976d1bb09534e6bddb45a5e0ae9659c5f23da9c8d7028",
+          "78ccedc4f3b899404caa3470d83049e1a46b0f0c049ebf21302f81ebf7ea5b75",
+          "495376e9512b9ebe0f9b65648cbdef01a6ec70219e4103936d877c61b5336366",
+          "24a4b743034a7dce4bed9b44d7bc3e582a09f433caa2d39ec999bd25f6404897",
+          "9116f67b8bc310d47b30e7b12643be1b746edfafc5609b25b72f641fa9d3d661",
+          "4434c87bf0a89d83985f49915dbd32cce526248937de87f5a9afdae4a849b04c",
+          "c016002a8ec65f0376809449a302afe962db94a8e7f67d3654b23246d070d2e5",
+          "1bd2d44b6e8da35238290875e587b944ae6062d4d1c06fd915d6c0f37b050f04",
+          "b080daeb6eef41b6b8745dac2da87d58abf7d39d77a4f1c5a8072cfe325c9cea",
+          "b026bfeb7592298e1edc5a9a99d4dcae4de6d5b937787403e795303885311e55",
+          "0792506d7f7f02d852dfc08f49e43270c08b986efa75b6c3baa3a99136f9e184",
+          "a0973418fdcd0d7e1fbd41c6938213c3c59238751870d18df546ddcadbea863e",
+          "f85da70238d117fc77c5ecba41f9da280d8fc7cef33d248e54d5fcb2dbe3a185",
+          "ff99d6cec27aa2c320e57936cf0ee8258734b219a13452264f388dbe7ca34211",
+          "e9fb3b28e0aba794adda6e27cf0171d9ebf708ac95cb7925ad5f654f3245b887",
+          "43cfc3ab5aee1dae9d48cdccace9f6f8ad163e2cbeb958f009eb422bd69a7f5c",
+          "13fe47342c54b3a9992ed594fa5b02483f0ae7115235106b38fb153ac12669f0",
+          "28835e216650d030d015cf2d0e2442c708efee73b8007e1de60cdefe1b780689",
+          "9b4664a5684978298222fc74c7f224d5b55c39d0f95429d13541922a1a11c8bb",
+          "d063065cab2574bd064071788c90b53b590696330ac2d0bde2c85fe3127b4b5d",
+          "baf98b309d9ffa35bbe226a46f4289304c92b178f70603aa8a2602454d3835b5",
+          "54ca9eb1a311df15250f5395d4735ff5e5b01532b7ea32e46bda0bbedcd5f9b5",
+          "7685327c806afef224d1e0d88c234f081dff88bac5ae578590a8d3cabe4b8ed1",
+          "e1c60ba83b1fb2f07b6c509856425fd47c36ace00e034ea2a792c62012881f8f",
+          "7b2b09e0665d3c340d96deec024600c9e41b6d8539425f0ecb1dcf886ae5de8e",
+          "390296310b07507beeed2e3ddd46ef01bb2aaeab0b212d7410b5d977943e8182",
+          "9bc555654cf66004a5d26894181701c4874c90e0d961d82f4a2dab385391de66",
+          "d7684662ce4644fb1b1010f474c9fe1f010a977d9fd40cbe35716ec3e77ea63f",
+          "ab4faaeff7cd5752278d215ba0c2c5cb83f556d3327fc8f482b547263c12e6c2",
+          "93d73f88f8ba707b4667ad18ab5a069fda793c62d9e4dbf836ab586d1bf5cc59",
+          "3e9fa2a6566531f2349262806b5d4bad0a6fec7f57747c03f40aee11d78a71f3"
+        ],
+        "prior_hash_file_sha256": "3bd4dab6f6fedc9d25ac121ffd653df96f16ad2a41ae1cd12863ec65d47e529d",
+        "reference_sha256": "7f37e0618a6b2bf615387017b80d077145b67b97d8198c2ef6a9a084397df728",
+        "calibration_file_sha256": "7420be93ba5cc9468a07f3a41fd9739dbc54ec0a8a305ff667206dbabf9681d3",
+        "model_load_s": 0.021055882000005965,
+        "calibration_s": 13.365808991999998,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "processor": "x86_64",
+        "cores": 4,
+        "cpu_name": "AMD EPYC 9V45 96-Core Processor",
+        "python": "3.12.16",
+        "torch": "2.7.1+cpu",
+        "numpy": "2.6.0",
+        "threads": 2,
+        "calib_sha256": "fe60acdad4eca22580d4b40be8e51f556943dd209f7224eb1b6a63247c8cc5db",
+        "checkpoint_sha256": {
+          "fno_seed0.pt": "7d936d7c7a7a4818f29ec0174004aa9931a6beebb5ac7a581f36c96ba3b8769a",
+          "fno_seed1.pt": "af1b59a108e3c031a8be078124929c5886022b7174357c3ba8dd4f34b1d43d3b",
+          "fno_seed2.pt": "9c4e3c6636708c9c50c1c9174b2fec58264a1d88c5bdc03ab9d3c061cbcb0213",
+          "fno_seed3.pt": "7dd3f3bccb4ee3474ffc7bed32c785b0ef9151f42f9d56b7e6ef88cb737810ab",
+          "fno_seed4.pt": "4a1efc89fcd9900c05d8f351ba7d370e9aaada0e13ed85019b6bcd2566edbee3"
+        }
+      },
+      "accuracy": [
+        {
+          "regime": "mild",
+          "policy": "fno",
+          "k": 0,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.008622486323747703,
+          "p90_final": 0.014707704833406915,
+          "mean_time_error": 0.007036158172860995,
+          "mean_max_error": 0.010041761135654213,
+          "correction_fraction": 0.0,
+          "max_corrections": 0.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 2000.0,
+          "bad_steps": [
+            1442,
+            889,
+            558
+          ],
+          "risk": [
+            0.721,
+            0.4445,
+            0.279
+          ],
+          "risk_ci95": [
+            [
+              0.6554875,
+              0.7795249999999999
+            ],
+            [
+              0.37295,
+              0.509
+            ],
+            [
+              0.2215,
+              0.3345125
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 20.0,
+          "final_ci95": [
+            0.007678469894379169,
+            0.009503273601960923
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "solver",
+          "k": 20,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 2.911960163750985e-08,
+          "p90_final": 3.3655497482766444e-08,
+          "mean_time_error": 2.7401016716608495e-08,
+          "mean_max_error": 3.156874126167364e-08,
+          "correction_fraction": 1.0,
+          "max_corrections": 20.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 0.0,
+          "bad_steps": [
+            0,
+            0,
+            0
+          ],
+          "risk": [
+            null,
+            null,
+            null
+          ],
+          "risk_ci95": [
+            null,
+            null,
+            null
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 0.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 0.0,
+          "final_ci95": [
+            2.831785535142691e-08,
+            2.988693637120303e-08
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "periodic",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0068942126496689595,
+          "p90_final": 0.01183072831036562,
+          "mean_time_error": 0.005690094038346383,
+          "mean_max_error": 0.008738239345129562,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1137,
+            680,
+            424
+          ],
+          "risk": [
+            0.710625,
+            0.425,
+            0.265
+          ],
+          "risk_ci95": [
+            [
+              0.644375,
+              0.770625
+            ],
+            [
+              0.353734375,
+              0.490625
+            ],
+            [
+              0.21125,
+              0.315625
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0061405674881222635,
+            0.007606511854972738
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "early",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.007448538440890219,
+          "p90_final": 0.013510711650639948,
+          "mean_time_error": 0.004513301448406576,
+          "mean_max_error": 0.007703512121374168,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1093,
+            626,
+            381
+          ],
+          "risk": [
+            0.683125,
+            0.39125,
+            0.238125
+          ],
+          "risk_ci95": [
+            [
+              0.60875,
+              0.749375
+            ],
+            [
+              0.315625,
+              0.46125
+            ],
+            [
+              0.178734375,
+              0.29565625
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0066389780611881225,
+            0.008227989339205434
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "late",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.00661979266965289,
+          "p90_final": 0.011752811208323269,
+          "mean_time_error": 0.006766582955504946,
+          "mean_max_error": 0.009455107795891258,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1231,
+            803,
+            528
+          ],
+          "risk": [
+            0.769375,
+            0.501875,
+            0.33
+          ],
+          "risk_ci95": [
+            [
+              0.705625,
+              0.8250156249999999
+            ],
+            [
+              0.42498437499999997,
+              0.568140625
+            ],
+            [
+              0.26746875000000003,
+              0.39126562499999995
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.005837052289701229,
+            0.007363483758173726
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 4,
+          "seed": 0,
+          "n_cases": 100,
+          "mean_final": 0.007053481493166025,
+          "p90_final": 0.012110828441470203,
+          "mean_time_error": 0.005759024214293326,
+          "mean_max_error": 0.008763942146299428,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1145,
+            683,
+            429
+          ],
+          "risk": [
+            0.715625,
+            0.426875,
+            0.268125
+          ],
+          "risk_ci95": [
+            [
+              0.64625,
+              0.775640625
+            ],
+            [
+              0.356859375,
+              0.49251562499999996
+            ],
+            [
+              0.21125,
+              0.32378124999999996
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.006258713321889068,
+            0.0077866537676303214
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 4,
+          "seed": 1,
+          "n_cases": 100,
+          "mean_final": 0.0069248017296270805,
+          "p90_final": 0.011257875950881137,
+          "mean_time_error": 0.0056869004932800175,
+          "mean_max_error": 0.008797047571120273,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1125,
+            681,
+            427
+          ],
+          "risk": [
+            0.703125,
+            0.425625,
+            0.266875
+          ],
+          "risk_ci95": [
+            [
+              0.63559375,
+              0.76440625
+            ],
+            [
+              0.35371875,
+              0.491875
+            ],
+            [
+              0.213734375,
+              0.319375
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.006190343534500332,
+            0.007599478056445402
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 4,
+          "seed": 2,
+          "n_cases": 100,
+          "mean_final": 0.006942848841508675,
+          "p90_final": 0.011734417647800359,
+          "mean_time_error": 0.005721320428541938,
+          "mean_max_error": 0.008648374887219088,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1138,
+            696,
+            417
+          ],
+          "risk": [
+            0.71125,
+            0.435,
+            0.260625
+          ],
+          "risk_ci95": [
+            [
+              0.642484375,
+              0.7706562499999999
+            ],
+            [
+              0.36375,
+              0.5006562499999999
+            ],
+            [
+              0.204359375,
+              0.314375
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.006168057869519577,
+            0.007676159252024528
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 4,
+          "seed": 3,
+          "n_cases": 100,
+          "mean_final": 0.0069445138851134645,
+          "p90_final": 0.012074580103153121,
+          "mean_time_error": 0.005723602807751888,
+          "mean_max_error": 0.008788181866633969,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1127,
+            688,
+            437
+          ],
+          "risk": [
+            0.704375,
+            0.43,
+            0.273125
+          ],
+          "risk_ci95": [
+            [
+              0.634984375,
+              0.7650312499999999
+            ],
+            [
+              0.35998437499999997,
+              0.49314062499999994
+            ],
+            [
+              0.218125,
+              0.32875
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0061756505384029485,
+            0.007666084450082168
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 4,
+          "seed": 4,
+          "n_cases": 100,
+          "mean_final": 0.007014100791848476,
+          "p90_final": 0.012084381151528698,
+          "mean_time_error": 0.005747497211928509,
+          "mean_max_error": 0.008685496735026572,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1133,
+            687,
+            426
+          ],
+          "risk": [
+            0.708125,
+            0.429375,
+            0.26625
+          ],
+          "risk_ci95": [
+            [
+              0.6387343750000001,
+              0.770625
+            ],
+            [
+              0.35746875,
+              0.49378125
+            ],
+            [
+              0.21185937500000002,
+              0.32125
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.006239917179300012,
+            0.007748275339566663
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.006975949348252744,
+          "p90_final": 0.012010493858379155,
+          "mean_time_error": 0.005727669031159135,
+          "mean_max_error": 0.008736608641259865,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1133.5999999999995,
+            686.9999999999999,
+            427.2
+          ],
+          "risk": [
+            0.7084999999999997,
+            0.42937499999999995,
+            0.267
+          ],
+          "risk_ci95": [
+            [
+              0.63999375,
+              0.7678968749999999
+            ],
+            [
+              0.35748749999999996,
+              0.49276250000000005
+            ],
+            [
+              0.21237187500000002,
+              0.3197625
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.006213419521444998,
+            0.007686305378699715
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "viscosity_time",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.007448538440890219,
+          "p90_final": 0.013510711650639948,
+          "mean_time_error": 0.004513301448406576,
+          "mean_max_error": 0.007703512121374168,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1093,
+            626,
+            381
+          ],
+          "risk": [
+            0.683125,
+            0.39125,
+            0.238125
+          ],
+          "risk_ci95": [
+            [
+              0.60875,
+              0.749375
+            ],
+            [
+              0.315625,
+              0.46125
+            ],
+            [
+              0.178734375,
+              0.29565625
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0066389780611881225,
+            0.008227989339205434
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "disagreement",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.007399756672789764,
+          "p90_final": 0.013510711650639948,
+          "mean_time_error": 0.004580358298583699,
+          "mean_max_error": 0.007668240768061789,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1111,
+            635,
+            381
+          ],
+          "risk": [
+            0.694375,
+            0.396875,
+            0.238125
+          ],
+          "risk_ci95": [
+            [
+              0.6224843750000001,
+              0.75875
+            ],
+            [
+              0.32375,
+              0.465625
+            ],
+            [
+              0.179375,
+              0.296265625
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.006577154759831603,
+            0.008166191237252082
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "residual_anchor",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.007014699926995879,
+          "p90_final": 0.01259541755665245,
+          "mean_time_error": 0.005439512045309652,
+          "mean_max_error": 0.008173828951406965,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1158,
+            674,
+            376
+          ],
+          "risk": [
+            0.72375,
+            0.42125,
+            0.235
+          ],
+          "risk_ci95": [
+            [
+              0.66059375,
+              0.779390625
+            ],
+            [
+              0.35248437499999996,
+              0.48501562499999995
+            ],
+            [
+              0.181875,
+              0.28939062499999996
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 19.38,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0062302796067112065,
+            0.007729028021191179
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "local_label",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.007411096833954943,
+          "p90_final": 0.013510711650639948,
+          "mean_time_error": 0.004578373244944595,
+          "mean_max_error": 0.007670096199097115,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1098,
+            623,
+            372
+          ],
+          "risk": [
+            0.68625,
+            0.389375,
+            0.2325
+          ],
+          "risk_ci95": [
+            [
+              0.6131093750000001,
+              0.7512656249999999
+            ],
+            [
+              0.31623437499999996,
+              0.45875
+            ],
+            [
+              0.17496874999999998,
+              0.29125
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 1.11,
+          "offline_only_solver_steps": 14.89,
+          "final_ci95": [
+            0.006591435579873296,
+            0.008178087290879866
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "periodic",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0042329880871913314,
+          "p90_final": 0.007113945300432549,
+          "mean_time_error": 0.0038337826805529386,
+          "mean_max_error": 0.0068114365364380335,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            699,
+            413,
+            244
+          ],
+          "risk": [
+            0.699,
+            0.413,
+            0.244
+          ],
+          "risk_ci95": [
+            [
+              0.63395,
+              0.759025
+            ],
+            [
+              0.345975,
+              0.477025
+            ],
+            [
+              0.194,
+              0.294
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0037641721364316126,
+            0.004661416409270791
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "early",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.005649836275640688,
+          "p90_final": 0.010298055224295485,
+          "mean_time_error": 0.0020348694167453677,
+          "mean_max_error": 0.005653608067927068,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            619,
+            287,
+            136
+          ],
+          "risk": [
+            0.619,
+            0.287,
+            0.136
+          ],
+          "risk_ci95": [
+            [
+              0.533,
+              0.6980249999999999
+            ],
+            [
+              0.20297500000000002,
+              0.361025
+            ],
+            [
+              0.080975,
+              0.194
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.005039444796224828,
+            0.0062501535394717065
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "late",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0044444732163918515,
+          "p90_final": 0.00800082387260196,
+          "mean_time_error": 0.005671110463845908,
+          "mean_max_error": 0.008606088401354902,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            816,
+            594,
+            411
+          ],
+          "risk": [
+            0.816,
+            0.594,
+            0.411
+          ],
+          "risk_ci95": [
+            [
+              0.754,
+              0.87
+            ],
+            [
+              0.515975,
+              0.667
+            ],
+            [
+              0.337975,
+              0.48
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0038638406549090314,
+            0.005012631549573852
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 10,
+          "seed": 0,
+          "n_cases": 100,
+          "mean_final": 0.004466501202229821,
+          "p90_final": 0.007296180546845444,
+          "mean_time_error": 0.0037042104221887357,
+          "mean_max_error": 0.007037629012071729,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            697,
+            420,
+            245
+          ],
+          "risk": [
+            0.697,
+            0.42,
+            0.245
+          ],
+          "risk_ci95": [
+            [
+              0.626,
+              0.763
+            ],
+            [
+              0.35,
+              0.486025
+            ],
+            [
+              0.193975,
+              0.297025
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.003978949848302787,
+            0.004921703560757617
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 10,
+          "seed": 1,
+          "n_cases": 100,
+          "mean_final": 0.0044323003490107735,
+          "p90_final": 0.007705457395329193,
+          "mean_time_error": 0.003655098603494617,
+          "mean_max_error": 0.0067327637207720515,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            684,
+            401,
+            255
+          ],
+          "risk": [
+            0.684,
+            0.401,
+            0.255
+          ],
+          "risk_ci95": [
+            [
+              0.6129749999999999,
+              0.7460249999999999
+            ],
+            [
+              0.329,
+              0.465
+            ],
+            [
+              0.20195000000000002,
+              0.30704999999999993
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.003971391207492524,
+            0.004852538252193686
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 10,
+          "seed": 2,
+          "n_cases": 100,
+          "mean_final": 0.004348729636175595,
+          "p90_final": 0.007220428140642627,
+          "mean_time_error": 0.0036097872877240665,
+          "mean_max_error": 0.006588284289013967,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            700,
+            413,
+            245
+          ],
+          "risk": [
+            0.7,
+            0.413,
+            0.245
+          ],
+          "risk_ci95": [
+            [
+              0.630975,
+              0.762025
+            ],
+            [
+              0.344,
+              0.4770499999999999
+            ],
+            [
+              0.189975,
+              0.302
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0038927672159663348,
+            0.004774228403038332
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 10,
+          "seed": 3,
+          "n_cases": 100,
+          "mean_final": 0.00445637037275323,
+          "p90_final": 0.007679702057630878,
+          "mean_time_error": 0.0037828656375052975,
+          "mean_max_error": 0.006895408067498669,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            702,
+            431,
+            251
+          ],
+          "risk": [
+            0.702,
+            0.431,
+            0.251
+          ],
+          "risk_ci95": [
+            [
+              0.631,
+              0.765
+            ],
+            [
+              0.360975,
+              0.495025
+            ],
+            [
+              0.199975,
+              0.302
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.003983825832437478,
+            0.004915490574922972
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 10,
+          "seed": 4,
+          "n_cases": 100,
+          "mean_final": 0.004508054093736566,
+          "p90_final": 0.00803156701716482,
+          "mean_time_error": 0.0037399189657885148,
+          "mean_max_error": 0.0068064668360664025,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            700,
+            395,
+            231
+          ],
+          "risk": [
+            0.7,
+            0.395,
+            0.231
+          ],
+          "risk_ci95": [
+            [
+              0.630975,
+              0.763
+            ],
+            [
+              0.328975,
+              0.460025
+            ],
+            [
+              0.18,
+              0.28302499999999997
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.003968092411416836,
+            0.005019900420363393
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "random",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.004442391130781198,
+          "p90_final": 0.0075301862299064085,
+          "mean_time_error": 0.0036983761833402455,
+          "mean_max_error": 0.006812110385084565,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            696.6000000000003,
+            412.0000000000001,
+            245.39999999999998
+          ],
+          "risk": [
+            0.6966000000000002,
+            0.4120000000000001,
+            0.24539999999999998
+          ],
+          "risk_ci95": [
+            [
+              0.6264,
+              0.7568199999999999
+            ],
+            [
+              0.34379999999999994,
+              0.47663
+            ],
+            [
+              0.19519499999999998,
+              0.2964
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.0039557852421667865,
+            0.004884194788252827
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "viscosity_time",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.005649836275640688,
+          "p90_final": 0.010298055224295485,
+          "mean_time_error": 0.0020348694167453677,
+          "mean_max_error": 0.005653608067927068,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            619,
+            287,
+            136
+          ],
+          "risk": [
+            0.619,
+            0.287,
+            0.136
+          ],
+          "risk_ci95": [
+            [
+              0.533,
+              0.6980249999999999
+            ],
+            [
+              0.20297500000000002,
+              0.361025
+            ],
+            [
+              0.080975,
+              0.194
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.005039444796224828,
+            0.0062501535394717065
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "disagreement",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.005632974694943235,
+          "p90_final": 0.010298055224295485,
+          "mean_time_error": 0.0020529458422819604,
+          "mean_max_error": 0.005636746487229613,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            624,
+            287,
+            136
+          ],
+          "risk": [
+            0.624,
+            0.287,
+            0.136
+          ],
+          "risk_ci95": [
+            [
+              0.541,
+              0.703
+            ],
+            [
+              0.20297500000000002,
+              0.361025
+            ],
+            [
+              0.080975,
+              0.194
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.005026555793101131,
+            0.006236619867551463
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "residual_anchor",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.004884761223347842,
+          "p90_final": 0.009501589591087392,
+          "mean_time_error": 0.003098245120204528,
+          "mean_max_error": 0.005718264816882011,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            692,
+            329,
+            146
+          ],
+          "risk": [
+            0.692,
+            0.329,
+            0.146
+          ],
+          "risk_ci95": [
+            [
+              0.626975,
+              0.752
+            ],
+            [
+              0.265,
+              0.399
+            ],
+            [
+              0.099,
+              0.19502499999999998
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 18.71,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.004244101892487224,
+            0.005471231128464282
+          ]
+        },
+        {
+          "regime": "mild",
+          "policy": "local_label",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.005631538688968485,
+          "p90_final": 0.010298055224295485,
+          "mean_time_error": 0.002051443545591646,
+          "mean_max_error": 0.005635310481254865,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            619,
+            287,
+            136
+          ],
+          "risk": [
+            0.619,
+            0.287,
+            0.136
+          ],
+          "risk_ci95": [
+            [
+              0.533,
+              0.698
+            ],
+            [
+              0.20297500000000002,
+              0.361025
+            ],
+            [
+              0.080975,
+              0.194
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.21,
+          "offline_only_solver_steps": 9.79,
+          "final_ci95": [
+            0.00502127002529391,
+            0.006234656454492176
+          ]
+        }
+      ],
+      "paired": [
+        {
+          "regime": "mild",
+          "k": 4,
+          "policy": "early",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.0005543257912212577,
+          "ci95": [
+            0.0002840733068764059,
+            0.0008093236624174237
+          ],
+          "win_fraction": 0.24,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 4,
+          "policy": "late",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.00027441998001607044,
+          "ci95": [
+            -0.00044687708326346056,
+            -9.597027021635198e-05
+          ],
+          "win_fraction": 0.65,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 4,
+          "policy": "random",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 8.1736698583784e-05,
+          "ci95": [
+            2.173879454632093e-05,
+            0.00013815989139036062
+          ],
+          "win_fraction": 0.42,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 4,
+          "policy": "viscosity_time",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.0005543257912212577,
+          "ci95": [
+            0.0002840733068764059,
+            0.0008093236624174237
+          ],
+          "win_fraction": 0.24,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 4,
+          "policy": "disagreement",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.0005055440231208041,
+          "ci95": [
+            0.00023967625037592887,
+            0.0007606311942281596
+          ],
+          "win_fraction": 0.24,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 4,
+          "policy": "residual_anchor",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.0001204872773269168,
+          "ci95": [
+            -3.928556251413717e-06,
+            0.00025206609198653764
+          ],
+          "win_fraction": 0.55,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 4,
+          "policy": "local_label",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.0005168841842859836,
+          "ci95": [
+            0.0002572877240639947,
+            0.0007749103095990056
+          ],
+          "win_fraction": 0.23,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 10,
+          "policy": "early",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.0014168481884493564,
+          "ci95": [
+            0.0010711138774993645,
+            0.0017541623478165352
+          ],
+          "win_fraction": 0.17,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 10,
+          "policy": "late",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.00021148512920051996,
+          "ci95": [
+            -5.7619326322088605e-05,
+            0.0004866044010929518
+          ],
+          "win_fraction": 0.48,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 10,
+          "policy": "random",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.00020940304358986567,
+          "ci95": [
+            0.00012120614535298512,
+            0.0002894148478820482
+          ],
+          "win_fraction": 0.19,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 10,
+          "policy": "viscosity_time",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.0014168481884493564,
+          "ci95": [
+            0.0010711138774993645,
+            0.0017541623478165352
+          ],
+          "win_fraction": 0.17,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 10,
+          "policy": "disagreement",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.0013999866077519024,
+          "ci95": [
+            0.0010513671308934557,
+            0.0017450086900529583
+          ],
+          "win_fraction": 0.17,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "mild",
+          "k": 10,
+          "policy": "residual_anchor",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.0006517731361565099,
+          "ci95": [
+            0.00034947954239946153,
+            0.0009410716759723643
+          ],
+          "win_fraction": 0.34,
+          "tie_fraction": 0.01
+        },
+        {
+          "regime": "mild",
+          "k": 10,
+          "policy": "local_label",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.0013985506017771532,
+          "ci95": [
+            0.0010545602316632471,
+            0.0017432612504312034
+          ],
+          "win_fraction": 0.17,
+          "tie_fraction": 0.0
+        }
+      ],
+      "counter": {
+        "regime": "mild",
+        "valid_cases": 100,
+        "excluded_cases": 0,
+        "defined_spearman": 100,
+        "spearman_mean": -0.17168421052631583,
+        "spearman_ci95": [
+          -0.2824984962406015,
+          -0.0588838345864662
+        ],
+        "harmful_fraction": 0.044,
+        "harmful_fraction_ci95": [
+          0.027999999999999997,
+          0.06
+        ],
+        "mean_benefit_by_step": [
+          0.00029611540826128053,
+          0.0003914077020799702,
+          0.0004020802660321158,
+          0.0003782304375418079,
+          0.0003522686001138706,
+          0.00033188701597695706,
+          0.0003228660192735333,
+          0.0003229658113126157,
+          0.0003290983256541288,
+          0.0003409466332472374,
+          0.0003591311931884928,
+          0.00038375657084929455,
+          0.0004139067604383612,
+          0.00044769266132213927,
+          0.00048233116700461257,
+          0.0005143410434349453,
+          0.0005405054083359812,
+          0.0005606742933092538,
+          0.0005826253003833074,
+          0.0005984940564698773
+        ],
+        "biggest_local_mean_benefit": 0.0003566714396980532,
+        "best_hindsight_mean_benefit": 0.0008424972374716755,
+        "regret_mean": 0.0004858257977736223,
+        "regret_ci95": [
+          0.00039088226241802655,
+          0.0005926275643783344
+        ],
+        "exact_best_fraction": 0.1
+      },
+      "timing": [
+        {
+          "batch": 1,
+          "policy": "fno",
+          "k": 0,
+          "median_s_per_case": 0.11079972629999588,
+          "speedup": 1.3961985716566674,
+          "correction_fraction": 0.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "solver",
+          "k": 20,
+          "median_s_per_case": 0.15469841960000394,
+          "speedup": 1.0,
+          "correction_fraction": 1.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "periodic",
+          "k": 4,
+          "median_s_per_case": 0.11991499619999786,
+          "speedup": 1.290067335214632,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "viscosity_time",
+          "k": 4,
+          "median_s_per_case": 0.12256158769999956,
+          "speedup": 1.2622096572269232,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "disagreement",
+          "k": 4,
+          "median_s_per_case": 0.1419005790999961,
+          "speedup": 1.0901887827461882,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "residual_anchor",
+          "k": 4,
+          "median_s_per_case": 0.14201782620000358,
+          "speedup": 1.0892887445139618,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "periodic",
+          "k": 10,
+          "median_s_per_case": 0.1421260569000026,
+          "speedup": 1.088459238047018,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "viscosity_time",
+          "k": 10,
+          "median_s_per_case": 0.13382001580000064,
+          "speedup": 1.1560185423323137,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "disagreement",
+          "k": 10,
+          "median_s_per_case": 0.19320982890000096,
+          "speedup": 0.8006757238011465,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "residual_anchor",
+          "k": 10,
+          "median_s_per_case": 0.19563837379999996,
+          "speedup": 0.7907365850329102,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "fno",
+          "k": 0,
+          "median_s_per_case": 0.012992957640000214,
+          "speedup": 3.1199385792809435,
+          "correction_fraction": 0.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "solver",
+          "k": 20,
+          "median_s_per_case": 0.04053722979999975,
+          "speedup": 1.0,
+          "correction_fraction": 1.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "periodic",
+          "k": 4,
+          "median_s_per_case": 0.01852245301999915,
+          "speedup": 2.188545424098563,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "viscosity_time",
+          "k": 4,
+          "median_s_per_case": 0.019370184059999927,
+          "speedup": 2.092764305926781,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "disagreement",
+          "k": 4,
+          "median_s_per_case": 0.021529744179999852,
+          "speedup": 1.8828477227173457,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "residual_anchor",
+          "k": 4,
+          "median_s_per_case": 0.02376604079999993,
+          "speedup": 1.7056787094297956,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "periodic",
+          "k": 10,
+          "median_s_per_case": 0.02705749399999945,
+          "speedup": 1.4981886275203673,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "viscosity_time",
+          "k": 10,
+          "median_s_per_case": 0.02698817157999997,
+          "speedup": 1.5020369082743097,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "disagreement",
+          "k": 10,
+          "median_s_per_case": 0.033562104820000514,
+          "speedup": 1.2078273999026001,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "residual_anchor",
+          "k": 10,
+          "median_s_per_case": 0.03424013614000046,
+          "speedup": 1.1839097144430688,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        }
+      ]
+    },
+    "strong": {
+      "artifact_sha256": "290d3de3238534c6f79eb321ea70ed404bfebd2506adc270f15420cf6163cbab",
+      "manifest": {
+        "regime": "strong",
+        "commit": "4b867f4a6aac1fbceea3137e3b208653a2b0166e",
+        "protocol": "55c9dde578fa17aa58628d7c9401c550c273ce36",
+        "seed": 2026123203,
+        "n": 100,
+        "steps": 20,
+        "dt": 0.05,
+        "eps0": 0.0011859748975344873,
+        "hashes": [
+          "3c1f175e60640afe62dbfd586850e24a82fe049bde38fc5ca1f6cd30d90dae8a",
+          "96b00e362234d245f0f0ae77a25dcfa23c37a303c864715414bae825243df981",
+          "9fed5ce17e1132e4e4bb9cf484f803d71963a92bde45deb3a208315d3c2333f2",
+          "7568ceb76ee40a205e5785be28a02c1ef37610f5e9d0cdd3ad0730a23060a4ba",
+          "4eefffdc32af8c5a777fb7f425bf7ec443467bf99c4a7da8668bf10e38470c9a",
+          "b0572e4e53b03391590ce9e560a6cee9da7463bcd4f89b7fc3c312387465d992",
+          "a9a5788df425a71b351726574950c39a51dbdaef4fd4188a3d4f5598f05f8ee9",
+          "be95c8afcf3329670b0928e16cc7acb10fda12b6a1c36e0b02dcf5137d087317",
+          "fadc1f0edfbc65ecb519ea25ff4cb8ed940eca4630d2094f28b6e60fdb997533",
+          "e4e0aebed0e51cdeff9fed4b6c9cd37259cf0673539d28f6eb8e324c54793910",
+          "9630c86a4edaac6bed79124a28747e93e20c60864a3c4ecef5f66662eaff209a",
+          "bf671558fcfb47ffcaee0d2ef45b2585bb124b3b30c6a1215921fcd99dbc1627",
+          "cc44daef0531ed79960041394223d7c15477952baa4c61f9145afba370b7790f",
+          "41477dfad5c5fd2010dcea44ccf01122d387acb6783e32c443895ef8eaebf17f",
+          "c2d4b5da00454589e8019fa1867f58828d9c4abd6cf33ef5c9a85d637b894487",
+          "f6967e24ef94e874a6b56908a5bd15c34b6635f3f656b00c0fb9b919c372d0eb",
+          "7ffd7ffb41628fca8928ff460a0447c514f41dabb73696e3e5c3fb199dd82757",
+          "0f494332d19358eb5a7524743faed91ac2b4129049982b7d039b189781ffbcd7",
+          "91ebd3d883892406ebdb51a45237ba57eef54038f5e6c2b0f6f0e810187f7213",
+          "a733cc207beb047751d7d1668a85b614286afef2e3cf157832c20f8b884d9d73",
+          "940ebed2fd830115fe759c44e683ae263aaa3e26067e0f908d4e9d1cb375e5ba",
+          "65f0b8659b6da3a70ccd4b12ded74197cc45d96d6f29642c49d2bc5bb2414427",
+          "f04b1b3f34197fbd78cd1d3cfde0cbd0654fea57ef380abacd9480fa92c1543e",
+          "37c12bc073ec6e0850d9e6d3ffc76a5fe400994e7c8e748007a8a6adaaf2c754",
+          "ad379850f853750ac0e77579e03e57588f8656d87b4daedb4d5ae75b08dd1704",
+          "a04a9c9ebba915f3a1cb5abc854a49ea2bf29ca09f568c336752365364472d15",
+          "5684fbfff6bb6026909c9accaae7d2067bd14b03530b1d5588a7909000432657",
+          "ebce0b506f5925a09f92d0c9e2fe1e3379ba677a8723f038c978a835ef3b6d58",
+          "36afa8d834895f5d36ab438401b303886937075ccb2a99999cf0d5edc5a7653c",
+          "5406df7591a3b6bd33202d7fa4306c5ff8d7ea6c8d238660358e1f948e812a6d",
+          "3cada15547a10f54d8dcf60f3f5d852133a4dea3e3330d182a9ee7b713ae252e",
+          "9edc2d64db3b7c83e07213c4f7226a9a554515159c0afc83e8bd6725d8423330",
+          "859c33c31f71769d8d93d60a614e43abbbd51379745d82bd8753e711abb5d738",
+          "6a0020db83e4f19919f864ef2812b7486eaf5cb6a8c5f10d8edcac62b1191492",
+          "0dfe2315eba26f46377ca72606e3076cf93124e5844ea7f086fcdef1f0036711",
+          "e4c592dc7cc17ca6c1ed02dad24d4584430d0404c02f4386e47ca6efee90a4d2",
+          "cfd47bc920c154df0000b346f6ccfec230cb902e78a53e9b11a4ce2f8fe79599",
+          "f525c7d43ea2ef9f08186ddc8c194d8b151cea2a835ae784890b82c6a804680c",
+          "d48d81466745b97e0618bf4800b431eed28a5e4b69603f3e0f531ecfa4932369",
+          "a28d7f877145e1c88feb6ed5976ee59a42f21cde85e3d41700ef194a30b1aedb",
+          "8a7fc6aecbf592edba94e7d42a8c8692be77a3969759b360dcc0d3771c6b9e19",
+          "6a7d77c551ea3810c2c51207f4c749ddac52a04c8a7c7cc727ff69d43bdf2e3f",
+          "21b1d3f377ea831a042f7f16e82683781b9bf95978b039fd68331977c077c95a",
+          "c3db8ed5f04785833a6427d23e0df437842ad1dfae479a6cb8e41b881926a380",
+          "827ddb12b9026c1a3a39d980523b3414913927ab7a1ed60a163b657b24bb72fa",
+          "5326d48593d7d88c3c70b2dff7b62a96ab1e335e93d4ba534d4a7f2eed26224b",
+          "a91d6fc35e1e00b5672b553af96a56815fbabfa630c220ada28e82e8e9dd01b4",
+          "1b639397933e94224d6419493567276f3227154e473aec6517cfc8b18e48e92f",
+          "db3b0ffe3b4d665a055f0140fd90bdf8ca9fbae64645084f2dd2508f10798dbb",
+          "cce6e601799cc6af4bf770f201dbdee80f331491c7938ff20f5433c0f7f6a8a8",
+          "9c61ac99819b969bd6d19e6d51d486fbc89be1e17aeccf461fe4ab5447902c2d",
+          "c0bbcdeee443e81edc3b92918672e4acc179691bf936a23dcccd0cc1a0cfb756",
+          "6deeb75cefa29189879b3b18d9842352e4b2d94b1179c7dde35e37b03be648ed",
+          "9230d2e548f83390134c296bafa7e7063e0f55a8e73c7ba710c518a85feda2dd",
+          "aad24f56738f8583e01a0f118c41dbdc57d5b5445e694308dbcf709c6487ac6e",
+          "19600dd00bb3943a367d6d57373ff1799904d6c6566c86e0b92bd1da7df48ef2",
+          "5ec59e63608e07d01944e18e162726a79ddb05f6d4e76b0afc1c052547ed8a8d",
+          "0225f2a518c5ecd174b980a4a11cd906852d421467e0853eee937a530e6604d3",
+          "acb2c2bb31734e3f70a7a1b30bd97d7eca1ffd661262557d978fff54428b4219",
+          "192d9e380fcb4843128446812ba470ba240a7ff89b1215bc73fd652364649f1c",
+          "ecf4713981356f9add737749b92b06e5fca4d5ac3eb065cc4f5cafc2a2c976a5",
+          "1ecf66cb22801adc4088a8874b60cbc4796b6116e242f4522d1673782e25091e",
+          "ddd6006f5619c7b5d2fd94e99449551419567b6e8deff31fdbc44f812231bf5d",
+          "1fb2c137995948528518611c1fca2d6051607e8a7b636572615d12ab1296450d",
+          "7f2160fc471175fcd9a8e8f77cad74a1c9e828eda37bad39d6aa745defa59b85",
+          "e59662383c82f7d0ea89db1085bdd7ad58a18642c03318022c17f910d8fb75a4",
+          "c6b97e6af81fa79802d6d32718ba9b9a168cbf85496720c6289820ec5abf443d",
+          "7aa141cd6547884e07dcf6a11b81b49dab525203301c9b61e4841a7c28b3f846",
+          "9832e4ad10c0658c1d2c4b239508be35ab9e398bf1b556adee1224eec5cb4d58",
+          "4499052b2cbd3b556fed095165ffda175393f1280ab9a0c2ad09e9934ee2c9ee",
+          "426dc096f47ba3c3afaf26c5232a04dd0ad838cbf6d2e46fad1ca0fb06aef953",
+          "9adde12e832edb8f77606557eb2d6efc6fb714d95f0d97071b94ad6859ce6b70",
+          "9dc463f18af3507768ef94a40ab377180f12e8093bda556f9956189553935c6c",
+          "469f435b0f1795470958e5587ae23f0bf6274c43043f0ef30d78ed07c668f77e",
+          "e84fc1fab16857a59cc146bb8e3a547df176863cdc359aa4ae2e30e079cc9c0f",
+          "82b2757e82f080bcce97fc75ced4345e6640cc47f70d3a43f8d5c9ce40f4ceb1",
+          "a32c1821cfe0069e6102b6421d28fc34b12e5c75e01be30367864dc82e30b77c",
+          "11a7af5e62bbcec1b8a0010707c97fe691e9df54c4b54d3ba36d0916b179583c",
+          "07c76ef275b24b311c97984650a949fe623b17edb8d23f0c870af770d5b6a83d",
+          "4fbffbe9c27b97ad65d668eb20f2cea56b8465c377260f2c56cec043c12627b4",
+          "61eb773d338619d39b0276075b84745f6e9e8686264e4d5951d290f0c19d698c",
+          "0d1bec65b2518de7db4efffa2300c8fc6d945e553023e665ef56ca5d04cf8afc",
+          "cb8379ab9f523279f84e76312263e550b0b8a4c5473bcc270a68f25f4f5aa1bd",
+          "4317474280535e4728ba43efcf83f67cba4b5330ff399bc0770c52341dc555a8",
+          "7a06351e763065808dd96b14f285fff2127001e08a7cc05a780f4f4f8b09d1d2",
+          "644af03a7d3d7ac98c044d12343d74bc62517a22fdac959316c38981ef4204b3",
+          "df1252c86a453964bcbcdf6b18faa4946d7eee05d5768017d13858b6f8c40d37",
+          "33af917ed268f27460d27e55fae5bf83106f46df16bd590da5362a6b0e27c0ec",
+          "6c344d518e0c4cbec7a0f9c27ee9fa0a67a99f990a4401f5c99bc6ff30ae4170",
+          "7651b470abe7c45549b4e218b3cd7cd42db0b635699c8c16ec0da384afe51187",
+          "2fc5e0acddaf72bc4595967151c3305d7056f1924f2534b9d21556ae944ff8fc",
+          "b367a997d0801da06a81facb0bdcbe794377c3f35e2e1ab2e3909190eca403b8",
+          "0d0f11968d6de8462a261c8c1e140edccbf8cd9429044a0f490b87ae2bd6b88f",
+          "1730a5bec05a264151e7b1a749bb0a267e36504fddb853bdc85d1ef0b5ddf514",
+          "9bd96b0f2467ec5761255dc5155b0e5718a0d93be86dcd3b74f62e480a520b53",
+          "aca893f8233286e94062d070a9247b06ea96e6e8c626f114031ecefdcf29cb09",
+          "266ef68c4850177c5f56767bf9d35ea56f58e2211dc14cb8e4be98667571e8bc",
+          "e9ec0cebb0409edf7b22cc409641b26437ff29e6b040bf990dbd3d6e5b1c8773",
+          "aa0b18b88a1552763e08a73a1d24755a68d4433af3926db465282134673f6fad",
+          "205a9477225ac54dbc9675b02b3409a5d0d2108c6bd156c9f8d22cf38ae3bec9"
+        ],
+        "prior_hash_file_sha256": "3bd4dab6f6fedc9d25ac121ffd653df96f16ad2a41ae1cd12863ec65d47e529d",
+        "reference_sha256": "dd66de65213aaaa8c94eab5ef2761381c603145d49ef2e690c4ef9f00e6d9b85",
+        "calibration_file_sha256": "7420be93ba5cc9468a07f3a41fd9739dbc54ec0a8a305ff667206dbabf9681d3",
+        "model_load_s": 0.026891497999997682,
+        "calibration_s": 18.34767472499999,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "processor": "x86_64",
+        "cores": 4,
+        "cpu_name": "AMD EPYC 9V74 80-Core Processor",
+        "python": "3.12.16",
+        "torch": "2.7.1+cpu",
+        "numpy": "2.6.0",
+        "threads": 2,
+        "calib_sha256": "fe60acdad4eca22580d4b40be8e51f556943dd209f7224eb1b6a63247c8cc5db",
+        "checkpoint_sha256": {
+          "fno_seed0.pt": "7d936d7c7a7a4818f29ec0174004aa9931a6beebb5ac7a581f36c96ba3b8769a",
+          "fno_seed1.pt": "af1b59a108e3c031a8be078124929c5886022b7174357c3ba8dd4f34b1d43d3b",
+          "fno_seed2.pt": "9c4e3c6636708c9c50c1c9174b2fec58264a1d88c5bdc03ab9d3c061cbcb0213",
+          "fno_seed3.pt": "7dd3f3bccb4ee3474ffc7bed32c785b0ef9151f42f9d56b7e6ef88cb737810ab",
+          "fno_seed4.pt": "4a1efc89fcd9900c05d8f351ba7d370e9aaada0e13ed85019b6bcd2566edbee3"
+        }
+      },
+      "accuracy": [
+        {
+          "regime": "strong",
+          "policy": "fno",
+          "k": 0,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.050694221842339404,
+          "p90_final": 0.07627111972058288,
+          "mean_time_error": 0.03663700559547196,
+          "mean_max_error": 0.05221262890054683,
+          "correction_fraction": 0.0,
+          "max_corrections": 0.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 2000.0,
+          "bad_steps": [
+            2000,
+            1993,
+            1950
+          ],
+          "risk": [
+            1.0,
+            0.9965,
+            0.975
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.992,
+              0.9995
+            ],
+            [
+              0.956,
+              0.99
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 20.0,
+          "final_ci95": [
+            0.04711282649930281,
+            0.054711079806518716
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "solver",
+          "k": 20,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 2.911730388661798e-08,
+          "p90_final": 3.348866252114727e-08,
+          "mean_time_error": 2.7104663935866056e-08,
+          "mean_max_error": 3.0720562758684877e-08,
+          "correction_fraction": 1.0,
+          "max_corrections": 20.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 0.0,
+          "bad_steps": [
+            0,
+            0,
+            0
+          ],
+          "risk": [
+            null,
+            null,
+            null
+          ],
+          "risk_ci95": [
+            null,
+            null,
+            null
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 0.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 0.0,
+          "final_ci95": [
+            2.8477392498120687e-08,
+            2.9782085173783856e-08
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "periodic",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.040812503913375014,
+          "p90_final": 0.061870527323097925,
+          "mean_time_error": 0.029239293271534673,
+          "mean_max_error": 0.04368743746264598,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1593,
+            1560
+          ],
+          "risk": [
+            1.0,
+            0.995625,
+            0.975
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.99,
+              0.999375
+            ],
+            [
+              0.953734375,
+              0.990625
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.037936179431204156,
+            0.043999928401386786
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "early",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0460676070131993,
+          "p90_final": 0.06837120157450285,
+          "mean_time_error": 0.02822252492778745,
+          "mean_max_error": 0.04688457156620401,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1592,
+            1570
+          ],
+          "risk": [
+            1.0,
+            0.995,
+            0.98125
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.98875,
+              0.999375
+            ],
+            [
+              0.958109375,
+              0.9962656249999999
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0431065793088592,
+            0.04917809512710427
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "late",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.03650709531062932,
+          "p90_final": 0.05542349340080929,
+          "mean_time_error": 0.034526562093106755,
+          "mean_max_error": 0.04805416761812251,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1593,
+            1552
+          ],
+          "risk": [
+            1.0,
+            0.995625,
+            0.97
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.99,
+              0.999375
+            ],
+            [
+              0.947484375,
+              0.988125
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.03338171756557947,
+            0.03995392065897309
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 4,
+          "seed": 0,
+          "n_cases": 100,
+          "mean_final": 0.04137134396193093,
+          "p90_final": 0.06170842147384704,
+          "mean_time_error": 0.029419229949691962,
+          "mean_max_error": 0.04506617977169465,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1593,
+            1561
+          ],
+          "risk": [
+            1.0,
+            0.995625,
+            0.975625
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.99,
+              0.999375
+            ],
+            [
+              0.953125,
+              0.991875
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.038437540814137146,
+            0.044623067632679786
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 4,
+          "seed": 1,
+          "n_cases": 100,
+          "mean_final": 0.04111148069285698,
+          "p90_final": 0.06018749253524833,
+          "mean_time_error": 0.029731703082579802,
+          "mean_max_error": 0.04503808782927769,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1596,
+            1561
+          ],
+          "risk": [
+            1.0,
+            0.9975,
+            0.975625
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.994375,
+              1.0
+            ],
+            [
+              0.9575,
+              0.989390625
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.03809142844821297,
+            0.04424863625911853
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 4,
+          "seed": 2,
+          "n_cases": 100,
+          "mean_final": 0.0408567115862233,
+          "p90_final": 0.06338917646660261,
+          "mean_time_error": 0.029876552653513976,
+          "mean_max_error": 0.0451995135302616,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1596,
+            1559
+          ],
+          "risk": [
+            1.0,
+            0.9975,
+            0.974375
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.994375,
+              1.0
+            ],
+            [
+              0.956875,
+              0.989375
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.037840812205001385,
+            0.0441368336982063
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 4,
+          "seed": 3,
+          "n_cases": 100,
+          "mean_final": 0.04106264055533001,
+          "p90_final": 0.0608300938087858,
+          "mean_time_error": 0.029788924476456185,
+          "mean_max_error": 0.04499972008186272,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1596,
+            1562
+          ],
+          "risk": [
+            1.0,
+            0.9975,
+            0.97625
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.99375,
+              1.0
+            ],
+            [
+              0.96,
+              0.989375
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0381399053900439,
+            0.044302003475997734
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 4,
+          "seed": 4,
+          "n_cases": 100,
+          "mean_final": 0.040632461486488664,
+          "p90_final": 0.06040274427154844,
+          "mean_time_error": 0.029491874414398753,
+          "mean_max_error": 0.04431701126674705,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1594,
+            1558
+          ],
+          "risk": [
+            1.0,
+            0.99625,
+            0.97375
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.99125,
+              1.0
+            ],
+            [
+              0.953109375,
+              0.989375
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.03774973582742811,
+            0.043824816020278164
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.041006927656565974,
+          "p90_final": 0.06156209700178839,
+          "mean_time_error": 0.029661656915328134,
+          "mean_max_error": 0.044924102495968746,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600.0,
+            1595.0,
+            1560.1999999999998
+          ],
+          "risk": [
+            1.0,
+            0.996875,
+            0.9751249999999999
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.992996875,
+              0.9997499999999999
+            ],
+            [
+              0.95661875,
+              0.9896281250000001
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.03813859287313742,
+            0.0441452498339786
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "viscosity_time",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0460676070131993,
+          "p90_final": 0.06837120157450285,
+          "mean_time_error": 0.02822252492778745,
+          "mean_max_error": 0.04688457156620401,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1592,
+            1570
+          ],
+          "risk": [
+            1.0,
+            0.995,
+            0.98125
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.98875,
+              0.999375
+            ],
+            [
+              0.958109375,
+              0.9962656249999999
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 16.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0431065793088592,
+            0.04917809512710427
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "disagreement",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.0460676070131993,
+          "p90_final": 0.06837120157450285,
+          "mean_time_error": 0.02822252492778745,
+          "mean_max_error": 0.04688457156620401,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1592,
+            1570
+          ],
+          "risk": [
+            1.0,
+            0.995,
+            0.98125
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.98875,
+              0.999375
+            ],
+            [
+              0.958109375,
+              0.9962656249999999
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.0431065793088592,
+            0.04917809512710427
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "residual_anchor",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.04478076985440776,
+          "p90_final": 0.0643341184085484,
+          "mean_time_error": 0.02780037871700295,
+          "mean_max_error": 0.045465946234953175,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1594,
+            1553
+          ],
+          "risk": [
+            1.0,
+            0.99625,
+            0.970625
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.991875,
+              0.999375
+            ],
+            [
+              0.949984375,
+              0.9875
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 16.0,
+          "final_ci95": [
+            0.04182021419731129,
+            0.04781465225368616
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "local_label",
+          "k": 4,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.046069833279730174,
+          "p90_final": 0.06837120157450285,
+          "mean_time_error": 0.02822196325880562,
+          "mean_max_error": 0.04688679783273488,
+          "correction_fraction": 0.2,
+          "max_corrections": 4.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1600.0,
+          "bad_steps": [
+            1600,
+            1592,
+            1569
+          ],
+          "risk": [
+            1.0,
+            0.995,
+            0.980625
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.98875,
+              0.999375
+            ],
+            [
+              0.9575,
+              0.995625
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.01,
+          "offline_only_solver_steps": 15.99,
+          "final_ci95": [
+            0.0431065793088592,
+            0.04917871118444958
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "periodic",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.02342585989031417,
+          "p90_final": 0.03604043979330076,
+          "mean_time_error": 0.01868758347562172,
+          "mean_max_error": 0.030084075640747172,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            997,
+            971
+          ],
+          "risk": [
+            1.0,
+            0.997,
+            0.971
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.992,
+              1.0
+            ],
+            [
+              0.9499749999999999,
+              0.988
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.021645875389129605,
+            0.025372360427295192
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "early",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.038269580407646414,
+          "p90_final": 0.05562065401872973,
+          "mean_time_error": 0.015354714942995363,
+          "mean_max_error": 0.03835020829276499,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            998,
+            994
+          ],
+          "risk": [
+            1.0,
+            0.998,
+            0.994
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.99395,
+              1.0
+            ],
+            [
+              0.98185,
+              1.0
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.035938503655708075,
+            0.04054585409363877
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "late",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.020738253457847456,
+          "p90_final": 0.035190325961527366,
+          "mean_time_error": 0.025842850611636412,
+          "mean_max_error": 0.04072361651262616,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            995,
+            958
+          ],
+          "risk": [
+            1.0,
+            0.995,
+            0.958
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.99,
+              0.999
+            ],
+            [
+              0.929975,
+              0.981
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.018304140136645185,
+            0.023578879700489636
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 10,
+          "seed": 0,
+          "n_cases": 100,
+          "mean_final": 0.026943237261513667,
+          "p90_final": 0.04170315971393672,
+          "mean_time_error": 0.01908382744352495,
+          "mean_max_error": 0.03401325753408068,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            996,
+            976
+          ],
+          "risk": [
+            1.0,
+            0.996,
+            0.976
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.9909749999999999,
+              1.0
+            ],
+            [
+              0.9529749999999999,
+              0.993
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.024759053478444315,
+            0.029299019018664534
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 10,
+          "seed": 1,
+          "n_cases": 100,
+          "mean_final": 0.02655382690749387,
+          "p90_final": 0.039324400115150523,
+          "mean_time_error": 0.019429782656710526,
+          "mean_max_error": 0.0352483576492167,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            996,
+            976
+          ],
+          "risk": [
+            1.0,
+            0.996,
+            0.976
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.991,
+              1.0
+            ],
+            [
+              0.9559749999999999,
+              0.992
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.024548515198523253,
+            0.028700099627009708
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 10,
+          "seed": 2,
+          "n_cases": 100,
+          "mean_final": 0.025979577440301292,
+          "p90_final": 0.04140804519754471,
+          "mean_time_error": 0.019852712607834635,
+          "mean_max_error": 0.034907730988800234,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            998,
+            969
+          ],
+          "risk": [
+            1.0,
+            0.998,
+            0.969
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.995,
+              1.0
+            ],
+            [
+              0.948,
+              0.987
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.023936072644929172,
+            0.028174076316519157
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 10,
+          "seed": 3,
+          "n_cases": 100,
+          "mean_final": 0.026669785208983537,
+          "p90_final": 0.040041283766981996,
+          "mean_time_error": 0.019385391085061234,
+          "mean_max_error": 0.034313230838910996,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            998,
+            978
+          ],
+          "risk": [
+            1.0,
+            0.998,
+            0.978
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.995,
+              1.0
+            ],
+            [
+              0.962,
+              0.9900249999999999
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.024681809994171675,
+            0.028891824074774766
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 10,
+          "seed": 4,
+          "n_cases": 100,
+          "mean_final": 0.026104727055487196,
+          "p90_final": 0.04024950307721462,
+          "mean_time_error": 0.01965152185774332,
+          "mean_max_error": 0.0348296472927005,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            995,
+            973
+          ],
+          "risk": [
+            1.0,
+            0.995,
+            0.973
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.987,
+              1.0
+            ],
+            [
+              0.951,
+              0.99
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.024138788156207243,
+            0.02834683697486831
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "random",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.026450230774755914,
+          "p90_final": 0.04066605245147585,
+          "mean_time_error": 0.019480647130174937,
+          "mean_max_error": 0.034662444860741826,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000.0,
+            996.5999999999999,
+            974.3999999999999
+          ],
+          "risk": [
+            1.0,
+            0.9965999999999999,
+            0.9743999999999998
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.9924,
+              0.9997999999999999
+            ],
+            [
+              0.9543900000000002,
+              0.9896
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.024559453157730494,
+            0.028538091416843648
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "viscosity_time",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.038269580407646414,
+          "p90_final": 0.05562065401872973,
+          "mean_time_error": 0.015354714942995363,
+          "mean_max_error": 0.03835020829276499,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            998,
+            994
+          ],
+          "risk": [
+            1.0,
+            0.998,
+            0.994
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.99395,
+              1.0
+            ],
+            [
+              0.98185,
+              1.0
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 10.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.035938503655708075,
+            0.04054585409363877
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "disagreement",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.038269580407646414,
+          "p90_final": 0.05562065401872973,
+          "mean_time_error": 0.015354714942995363,
+          "mean_max_error": 0.03835020829276499,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            998,
+            994
+          ],
+          "risk": [
+            1.0,
+            0.998,
+            0.994
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.99395,
+              1.0
+            ],
+            [
+              0.98185,
+              1.0
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.035938503655708075,
+            0.04054585409363877
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "residual_anchor",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.03684823916632713,
+          "p90_final": 0.052969109815288094,
+          "mean_time_error": 0.015936208959571655,
+          "mean_max_error": 0.03690688180371021,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            994,
+            967
+          ],
+          "risk": [
+            1.0,
+            0.994,
+            0.967
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.987,
+              0.999
+            ],
+            [
+              0.942,
+              0.9860249999999999
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.03452584352102448,
+            0.03923738301390931
+          ]
+        },
+        {
+          "regime": "strong",
+          "policy": "local_label",
+          "k": 10,
+          "seed": null,
+          "n_cases": 100,
+          "mean_final": 0.038269580407646414,
+          "p90_final": 0.05562065401872973,
+          "mean_time_error": 0.015354714942995363,
+          "mean_max_error": 0.03835020829276499,
+          "correction_fraction": 0.5,
+          "max_corrections": 10.0,
+          "fallback_mean": 0.0,
+          "cases_with_fallback": 0,
+          "accepted_steps": 1000.0,
+          "bad_steps": [
+            1000,
+            998,
+            994
+          ],
+          "risk": [
+            1.0,
+            0.998,
+            0.994
+          ],
+          "risk_ci95": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.99395,
+              1.0
+            ],
+            [
+              0.98185,
+              1.0
+            ]
+          ],
+          "joint_10_50": false,
+          "predictor_steps": 20.0,
+          "actual_solver_steps": 20.0,
+          "extra_decision_solver_steps": 0.0,
+          "offline_only_solver_steps": 10.0,
+          "final_ci95": [
+            0.035938503655708075,
+            0.04054585409363877
+          ]
+        }
+      ],
+      "paired": [
+        {
+          "regime": "strong",
+          "k": 4,
+          "policy": "early",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.005255103099824267,
+          "ci95": [
+            0.004313485146442977,
+            0.006081675152883474
+          ],
+          "win_fraction": 0.06,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 4,
+          "policy": "late",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.0043054086027457025,
+          "ci95": [
+            -0.005180304097313081,
+            -0.0033878579927118396
+          ],
+          "win_fraction": 0.89,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 4,
+          "policy": "random",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.00019442374319095555,
+          "ci95": [
+            -7.769968809551706e-05,
+            0.00046390876627678873
+          ],
+          "win_fraction": 0.45,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 4,
+          "policy": "viscosity_time",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.005255103099824267,
+          "ci95": [
+            0.004313485146442977,
+            0.006081675152883474
+          ],
+          "win_fraction": 0.06,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 4,
+          "policy": "disagreement",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.005255103099824267,
+          "ci95": [
+            0.004313485146442977,
+            0.006081675152883474
+          ],
+          "win_fraction": 0.06,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 4,
+          "policy": "residual_anchor",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.003968265941032728,
+          "ci95": [
+            0.0031565223944318107,
+            0.004683397472364456
+          ],
+          "win_fraction": 0.06,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 4,
+          "policy": "local_label",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.005257329366355143,
+          "ci95": [
+            0.004313540803106249,
+            0.006081675152883474
+          ],
+          "win_fraction": 0.06,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 10,
+          "policy": "early",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.014843720517332244,
+          "ci95": [
+            0.013376897427970746,
+            0.016250619257734744
+          ],
+          "win_fraction": 0.03,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 10,
+          "policy": "late",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": -0.002687606432466717,
+          "ci95": [
+            -0.004016579579035842,
+            -0.0013342963469519058
+          ],
+          "win_fraction": 0.72,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 10,
+          "policy": "random",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.003024370884441745,
+          "ci95": [
+            0.002541560328321929,
+            0.0035797895228683557
+          ],
+          "win_fraction": 0.02,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 10,
+          "policy": "viscosity_time",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.014843720517332244,
+          "ci95": [
+            0.013376897427970746,
+            0.016250619257734744
+          ],
+          "win_fraction": 0.03,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 10,
+          "policy": "disagreement",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.014843720517332244,
+          "ci95": [
+            0.013376897427970746,
+            0.016250619257734744
+          ],
+          "win_fraction": 0.03,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 10,
+          "policy": "residual_anchor",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.013422379276012959,
+          "ci95": [
+            0.012043603640232749,
+            0.014751753158646762
+          ],
+          "win_fraction": 0.03,
+          "tie_fraction": 0.0
+        },
+        {
+          "regime": "strong",
+          "k": 10,
+          "policy": "local_label",
+          "comparison": "policy-minus-periodic",
+          "mean_difference": 0.014843720517332244,
+          "ci95": [
+            0.013376897427970746,
+            0.016250619257734744
+          ],
+          "win_fraction": 0.03,
+          "tie_fraction": 0.0
+        }
+      ],
+      "counter": {
+        "regime": "strong",
+        "valid_cases": 100,
+        "excluded_cases": 0,
+        "defined_spearman": 100,
+        "spearman_mean": 0.1140451127819549,
+        "spearman_ci95": [
+          0.029762781954887213,
+          0.19409812030075188
+        ],
+        "harmful_fraction": 0.0215,
+        "harmful_fraction_ci95": [
+          0.013999999999999999,
+          0.03
+        ],
+        "mean_benefit_by_step": [
+          0.0008997860315372724,
+          0.0012741849540465172,
+          0.0014464670638226998,
+          0.0015032919654346954,
+          0.0015078318883690394,
+          0.0015252543070907335,
+          0.0015847322570410058,
+          0.0016428128983913862,
+          0.001687817171218161,
+          0.001757582500911001,
+          0.0018816244384539116,
+          0.0020771379375081637,
+          0.002343603575935051,
+          0.0026755252049589897,
+          0.003057364208660535,
+          0.003452762810351639,
+          0.003819497452551336,
+          0.004184241420187224,
+          0.004789437403458056,
+          0.005513309235399389
+        ],
+        "biggest_local_mean_benefit": 0.002064905390212095,
+        "best_hindsight_mean_benefit": 0.005866745115715174,
+        "regret_mean": 0.003801839725503079,
+        "regret_ci95": [
+          0.003336407844052632,
+          0.00430677524571429
+        ],
+        "exact_best_fraction": 0.02
+      },
+      "timing": [
+        {
+          "batch": 1,
+          "policy": "fno",
+          "k": 0,
+          "median_s_per_case": 0.17619614780000462,
+          "speedup": 1.1416263034780765,
+          "correction_fraction": 0.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "solver",
+          "k": 20,
+          "median_s_per_case": 0.2011501568999961,
+          "speedup": 1.0,
+          "correction_fraction": 1.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "periodic",
+          "k": 4,
+          "median_s_per_case": 0.18330967849999524,
+          "speedup": 1.097324257758716,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "viscosity_time",
+          "k": 4,
+          "median_s_per_case": 0.18209157229999845,
+          "speedup": 1.1046648362649005,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "disagreement",
+          "k": 4,
+          "median_s_per_case": 0.21845940510000333,
+          "speedup": 0.9207667521016839,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "residual_anchor",
+          "k": 4,
+          "median_s_per_case": 0.22047483659999897,
+          "speedup": 0.9123497266263403,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "periodic",
+          "k": 10,
+          "median_s_per_case": 0.19318577959999744,
+          "speedup": 1.0412265194492543,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "viscosity_time",
+          "k": 10,
+          "median_s_per_case": 0.19054427510000096,
+          "speedup": 1.055660983749992,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "disagreement",
+          "k": 10,
+          "median_s_per_case": 0.2816995987999974,
+          "speedup": 0.7140590819329131,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 1,
+          "policy": "residual_anchor",
+          "k": 10,
+          "median_s_per_case": 0.28201439179999854,
+          "speedup": 0.7132620275728678,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "fno",
+          "k": 0,
+          "median_s_per_case": 0.017412600800000747,
+          "speedup": 3.1368460569081695,
+          "correction_fraction": 0.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "solver",
+          "k": 20,
+          "median_s_per_case": 0.05462064815999838,
+          "speedup": 1.0,
+          "correction_fraction": 1.0,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "periodic",
+          "k": 4,
+          "median_s_per_case": 0.02503853509999999,
+          "speedup": 2.1814634099739485,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "viscosity_time",
+          "k": 4,
+          "median_s_per_case": 0.024765066679999562,
+          "speedup": 2.2055522347577763,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "disagreement",
+          "k": 4,
+          "median_s_per_case": 0.02843495836000102,
+          "speedup": 1.9208977719774802,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "residual_anchor",
+          "k": 4,
+          "median_s_per_case": 0.030135418299998946,
+          "speedup": 1.812506719377454,
+          "correction_fraction": 0.2,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "periodic",
+          "k": 10,
+          "median_s_per_case": 0.03613965928000198,
+          "speedup": 1.511376953966551,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "viscosity_time",
+          "k": 10,
+          "median_s_per_case": 0.0361421792599981,
+          "speedup": 1.5112715746073484,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "disagreement",
+          "k": 10,
+          "median_s_per_case": 0.044930215359997874,
+          "speedup": 1.2156774171313691,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        },
+        {
+          "batch": 50,
+          "policy": "residual_anchor",
+          "k": 10,
+          "median_s_per_case": 0.04609085829999913,
+          "speedup": 1.1850646782162313,
+          "correction_fraction": 0.5,
+          "fallback_count": 0
+        }
+      ]
+    }
+  },
+  "limitation": "Verify summaries from recorded per-case arrays, not an independent rerun; individual full predicted states were not archived."
+}
